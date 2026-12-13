@@ -1,99 +1,65 @@
+import { createContext, useContext, useId, useMemo } from "react";
 import { motion, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
-import { useLocale } from "../../../lib/i18n/react";
 import { useTx } from "../../../lib/i18n/tx";
+import { pointOnPath, clampUnit } from "../../../lib/procedure-geometry";
 
-/** Every scene receives the scroll progress and how many beats the text track has,
- *  so the visual stages land on the sentence that describes them. */
 export type P = { progress: MotionValue<number>; beats?: number };
-
+export const SceneContext = createContext({ active: false, title: "", description: "" });
 export const stroke = "var(--accent)";
 export const soft = "var(--accent-soft)";
-export const contrast = "rgba(226,236,248,0.82)";
-export const blood = "color-mix(in oklab, var(--blood) 72%, black)";
-export const tissue = "rgba(255,255,255,0.028)";
-export const edge = "rgba(255,255,255,0.13)";
+export const contrast = "var(--ink)";
+export const blood = "var(--blood)";
+export const tissue = "var(--bg-elev)";
+export const edge = "var(--line-strong)";
 
-/** Square scene frame. Scenes are drawn on a 600×600 grid. */
 export function Frame({ children }: { children: React.ReactNode }) {
+  const { title, description } = useContext(SceneContext);
+  const id = useId();
   return (
-    <svg viewBox="0 0 600 600" className="absolute inset-0 h-full w-full">
+    <svg
+      viewBox="0 0 600 600"
+      role="img"
+      aria-labelledby={`${id}-title ${id}-desc`}
+      className="absolute inset-0 h-full w-full"
+    >
+      <title id={`${id}-title`}>{title}</title>
+      <desc id={`${id}-desc`}>{description}</desc>
       {children}
     </svg>
   );
 }
-
-/** Devices decelerate as they arrive instead of stopping dead. */
-const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-
-/** Linear 0→1 ramp between two scroll positions. */
-export function useRamp(progress: MotionValue<number>, a: number, b: number) {
-  return useTransform(progress, [a, b], [0, 1], { clamp: true, ease });
-}
-
-/** Ramp up, hold, ramp down — for devices that enter and leave. */
-export function usePresence(
-  progress: MotionValue<number>,
-  a: number,
-  b: number,
-  c: number,
-  d: number,
-) {
-  return useTransform(progress, [a, b, c, d], [0, 1, 1, 0], { clamp: true });
-}
-
-/* ---------- beat-aligned stage helpers ----------
- * The text track divides the scroll evenly by beat count, so a stage expressed
- * in beat indices always plays under the sentence that describes it. */
-
-const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
-
-function bounds(i: number, j: number, n: number) {
-  const total = Math.max(1, n);
-  const a = clamp01(i / total + 0.06 / total);
-  const b = clamp01((j + 1) / total - 0.14 / total);
-  return [a, Math.max(a + 0.0001, b)] as const;
-}
-
-/** 0→1 across beats i…j inclusive — the stage runs with its own sentence. */
 export function useSpan(progress: MotionValue<number>, i: number, j: number, n: number) {
-  const [a, b] = bounds(i, j, n);
-  return useTransform(progress, [a, b], [0, 1], { clamp: true, ease });
+  return useTransform(progress, [(i + 0.08) / n, (j + 0.82) / n], [0, 1], { clamp: true });
 }
-
-/** Appears during beat i and then stays — the treated state holds to the end. */
 export function useHoldFrom(progress: MotionValue<number>, i: number, n: number) {
-  const total = Math.max(1, n);
-  const a = clamp01(i / total);
-  const b = clamp01(i / total + 0.55 / total);
-  return useTransform(progress, [a, Math.max(a + 0.0001, b)], [0, 1], { clamp: true, ease });
+  return useTransform(progress, [i / n, (i + 0.3) / n], [0, 1], { clamp: true });
 }
-
-/** Full until beat i, then fades away — the untreated state giving way. */
 export function useFadeOut(progress: MotionValue<number>, i: number, n: number) {
-  const total = Math.max(1, n);
-  const a = clamp01(i / total);
-  const b = clamp01((i + 1) / total);
-  return useTransform(progress, [a, Math.max(a + 0.0001, b)], [1, 0], { clamp: true, ease });
+  return useTransform(progress, [i / n, (i + 0.8) / n], [1, 0], { clamp: true });
 }
-
-/** Visible from the start of beat i until the end of beat j. */
 export function useBeatWindow(progress: MotionValue<number>, i: number, j: number, n: number) {
-  const total = Math.max(1, n);
-  const a = clamp01(i / total);
-  const b = clamp01(i / total + 0.4 / total);
-  const c = clamp01((j + 1) / total - 0.1 / total);
-  const d = clamp01((j + 1) / total + 0.4 / total);
-  const s = [a, Math.max(a + 1e-4, b)];
-  const e = [Math.max(s[1] + 1e-4, c), Math.max(s[1] + 2e-4, d)];
-  return useTransform(progress, [s[0], s[1], e[0], e[1]], [0, 1, 1, 0], { clamp: true });
+  return useTransform(
+    progress,
+    [i / n, (i + 0.15) / n, (j + 0.8) / n, (j + 0.98) / n],
+    [0, 1, 1, 0],
+    { clamp: true },
+  );
 }
-
-/** Dashed, slowly travelling flow line — angiographic contrast running in a vessel.
- *  Slower and quieter when the vessel is still occluded; still when motion is reduced. */
+export function useRange(value: MotionValue<number>, a: number, b: number) {
+  return useTransform(value, [0, 1], [a, b], { clamp: true });
+}
+export function Vessel({ d, width = 36 }: { d: string; width?: number }) {
+  return (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} stroke={soft} strokeWidth={width + 2} opacity="0.7" />
+      <path d={d} stroke={tissue} strokeWidth={width} />
+    </g>
+  );
+}
 export function Flow({
   d,
-  width = 2.4,
-  dur = 2.2,
+  width = 3,
+  dur = 2.5,
   color = stroke,
   dash = "10 26",
 }: {
@@ -104,6 +70,7 @@ export function Flow({
   dash?: string;
 }) {
   const reduced = useReducedMotion();
+  const { active } = useContext(SceneContext);
   return (
     <path
       d={d}
@@ -112,12 +79,13 @@ export function Flow({
       strokeWidth={width}
       strokeLinecap="round"
       strokeDasharray={dash}
-      style={reduced ? undefined : { animation: `flow ${dur}s linear infinite` }}
+      style={{
+        animation: reduced ? "none" : `flow ${dur}s linear infinite`,
+        animationPlayState: active ? "running" : "paused",
+      }}
     />
   );
 }
-
-/** One quiet caption per stage — localized, and legible in the compact mobile frame. */
 export function Caption({
   x,
   y,
@@ -126,66 +94,163 @@ export function Caption({
 }: {
   x: number;
   y: number;
-  children: React.ReactNode;
+  children: string;
   anchor?: "start" | "middle" | "end";
 }) {
-  const locale = useLocale();
   const tx = useTx();
-  const ml = locale === "ml";
-  const text = typeof children === "string" ? tx(children) : children;
   return (
     <text
       x={x}
       y={y}
       textAnchor={anchor}
-      fill="rgba(226,236,248,0.62)"
-      fontSize={ml ? 17 : 15}
-      letterSpacing={ml ? "0" : "0.12em"}
-      style={{
-        textTransform: ml ? "none" : "uppercase",
-        fontFamily: ml ? "var(--font-ml, inherit)" : "inherit",
-      }}
+      fill="var(--ink-dim)"
+      fontSize="24"
+      fontFamily="var(--font-sans)"
     >
-      {text}
+      {tx(children)}
     </text>
   );
 }
-
-/** Greyscale ultrasound sector — speckle and beam lines, no neon. */
-export function UltrasoundSector({ opacity = 1 }: { opacity?: number }) {
-  const speckle = Array.from({ length: 120 }).map((_, i) => {
-    const a = (-Math.PI / 2) + ((i * 2.399) % 1) * 1.1 - 0.55;
-    const r = 120 + ((i * 97) % 320);
-    return { x: 300 + Math.sin(a) * r, y: 70 + Math.cos(a) * r, o: 0.05 + ((i * 37) % 10) / 60 };
-  });
+/** Path length and tip are derived from exactly the same fraction, including on withdrawal. */
+export function PathDevice({
+  d,
+  fraction,
+  opacity,
+  width = 3,
+  tip = true,
+}: {
+  d: string;
+  fraction: MotionValue<number>;
+  opacity?: MotionValue<number>;
+  width?: number;
+  tip?: boolean;
+}) {
+  const x = useTransform(fraction, (f) => pointOnPath(d, f).x);
+  const y = useTransform(fraction, (f) => pointOnPath(d, f).y);
   return (
-    <g opacity={opacity}>
-      <path d="M300,60 L70,540 L530,540 Z" fill="rgba(255,255,255,0.03)" />
-      <clipPath id="us-sector">
-        <path d="M300,60 L70,540 L530,540 Z" />
-      </clipPath>
-      <g clipPath="url(#us-sector)">
-        {speckle.map((s, i) => (
-          <circle key={i} cx={s.x} cy={s.y} r={1.6} fill="white" opacity={s.o} />
-        ))}
-        {[0.25, 0.5, 0.75].map((t) => (
-          <path
-            key={t}
-            d={`M300,60 L${300 - 230 * t},${60 + 480 * t} `}
-            stroke="white"
-            strokeWidth="0.4"
-            opacity="0.06"
-          />
-        ))}
-      </g>
-      <path d="M300,60 L70,540 L530,540 Z" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="0.8" />
+    <motion.g style={{ opacity }} data-device="path">
+      <motion.path
+        d={d}
+        fill="none"
+        stroke={contrast}
+        strokeWidth={width}
+        strokeLinecap="round"
+        style={{ pathLength: fraction }}
+      />
+      {tip && <motion.circle cx={x} cy={y} r="4" fill={contrast} data-device-tip="connected" />}
+    </motion.g>
+  );
+}
+export function PathBalloon({
+  d,
+  fraction,
+  radius,
+  opacity,
+  length = 48,
+}: {
+  d: string;
+  fraction: MotionValue<number>;
+  radius: MotionValue<number>;
+  opacity: MotionValue<number>;
+  length?: number;
+}) {
+  const x = useTransform(fraction, (f) => pointOnPath(d, f).x);
+  const y = useTransform(fraction, (f) => pointOnPath(d, f).y);
+  const rotate = useTransform(fraction, (f) => pointOnPath(d, f).angle);
+  return (
+    <motion.g style={{ opacity }} data-device="balloon">
+      <PathDevice d={d} fraction={fraction} width={3} />
+      <motion.g style={{ x, y, rotate, transformOrigin: "0px 0px" }}>
+        <motion.ellipse
+          cx="0"
+          cy="0"
+          rx={length}
+          ry={radius}
+          fill="var(--bg-elev-2)"
+          stroke={stroke}
+          strokeWidth="2"
+        />
+        <line x1={-length} x2={length} y1="0" y2="0" stroke={contrast} strokeWidth="2" />
+      </motion.g>
+    </motion.g>
+  );
+}
+/** Embolic agents move through distal feeding branches, not freely across organ tissue. */
+export function EmbolicParticles({
+  paths,
+  delivery,
+}: {
+  paths: string[];
+  delivery: MotionValue<number>;
+}) {
+  return (
+    <g data-device="embolic-particles">
+      {Array.from({ length: 12 }, (_, i) => (
+        <Particle
+          key={i}
+          d={paths[i % paths.length] ?? "M0,0 L0,0"}
+          delivery={delivery}
+          index={i}
+        />
+      ))}
     </g>
   );
 }
-
-export { motion, useTransform };
-
-/** Map a 0→1 ramp onto a numeric range. */
-export function useRange(mv: MotionValue<number>, a: number, b: number) {
-  return useTransform(mv, [0, 1], [a, b]);
+function Particle({
+  d,
+  delivery,
+  index,
+}: {
+  d: string;
+  delivery: MotionValue<number>;
+  index: number;
+}) {
+  const start = index * 0.04;
+  const travel = useTransform(delivery, (v) => clampUnit((v - start) / 0.5));
+  const x = useTransform(travel, (v) => pointOnPath(d, v).x);
+  const y = useTransform(travel, (v) => pointOnPath(d, v).y);
+  const opacity = useTransform(delivery, (v) => (v > start ? 0.9 : 0));
+  return (
+    <motion.circle
+      cx={x}
+      cy={y}
+      r="3.8"
+      fill={stroke}
+      style={{ opacity }}
+      data-particle-path={index}
+    />
+  );
 }
+export function UltrasoundSector({ opacity = 1 }: { opacity?: number }) {
+  const id = useId();
+  const speckle = useMemo(
+    () =>
+      Array.from({ length: 90 }, (_, i) => {
+        const angle = -0.48 + ((i * 0.618) % 1) * 0.96;
+        const radius = 60 + ((i * 97) % 450);
+        return {
+          x: 300 + Math.sin(angle) * radius,
+          y: 45 + Math.cos(angle) * radius,
+          opacity: 0.04 + (i % 7) / 60,
+        };
+      }),
+    [],
+  );
+  return (
+    <g opacity={opacity}>
+      <defs>
+        <clipPath id={id}>
+          <path d="M300,45 L55,555 Q300,605 545,555 Z" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${id})`}>
+        <path d="M300,45 L55,555 Q300,605 545,555 Z" fill="var(--bg-elev)" />
+        {speckle.map((s, i) => (
+          <circle key={i} cx={s.x} cy={s.y} r="1.6" fill={contrast} opacity={s.opacity} />
+        ))}
+      </g>
+      <path d="M300,45 L55,555 Q300,605 545,555 Z" fill="none" stroke={edge} strokeWidth="1" />
+    </g>
+  );
+}
+export { motion, useTransform };

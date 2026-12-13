@@ -1,4 +1,8 @@
 # Roadmap
+- [x] Correct the shared homepage procedure stage controller and accessible controls
+- [x] Correct device paths, anatomy and treatment sequences in all 13 procedure scenes
+- [x] Add bilingual responsible animation captions, source references and clinical review notes
+- [x] Test all 13 scenes and controls across phone/tablet/desktop and reduced motion
 - [x] Balance the mobile homepage portrait and first-view layout
 - [x] Make anatomy region selection easy with large, fully labelled touch controls
 - [x] Keep mobile menu booking, WhatsApp and Call visible while sections scroll

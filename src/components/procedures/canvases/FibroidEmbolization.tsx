@@ -1,71 +1,70 @@
-import { motion } from "framer-motion";
 import {
-  Frame, Flow, Caption, useSpan, useHoldFrom, useFadeOut, useBeatWindow, useRange,
-  type P, stroke, soft, blood, contrast,
+  Frame,
+  Vessel,
+  PathDevice,
+  EmbolicParticles,
+  useSpan,
+  useBeatWindow,
+  useRange,
+  useTransform,
+  motion,
+  type P,
+  soft,
+  blood,
 } from "./shared";
-
-/** Uterine fibroid embolization — uterus with fibroids fed by both uterine arteries.
- *  fibroid blush → catheter into the uterine artery → particles both sides → fibroids shrink. */
-export function FibroidEmbolization({ progress, beats = 5 }: P) {
-  const n = beats;
-  const b = (k: number) => Math.min(k, n - 1);
-  const select = useSpan(progress, b(1), b(1), n);
-  const secondSide = useSpan(progress, b(2), b(2), n);
-  const catheterOpacity = useBeatWindow(progress, b(1), b(3), n);
-  const particles = useSpan(progress, b(3), b(3), n);
-  const shrink = useSpan(progress, b(3), n - 1, n);
-  const supplied = useFadeOut(progress, b(3), n);
-  const startCaption = useBeatWindow(progress, 0, 0, n);
-  const endCaption = useHoldFrom(progress, b(3), n);
-
-  const leftLen = useRange(select, 0, 1);
-  const rightLen = useRange(secondSide, 0, 1);
-  const blush = useRange(shrink, 0.75, 0.12);
-  const size = useRange(shrink, 1, 0.55);
-
-  const leftFeeder = "M60,530 C136,494 186,442 218,388 C236,356 250,336 262,324";
-  const rightFeeder = "M540,530 C466,494 416,442 384,388 C366,356 352,336 340,324";
-
+const left = "M70,530 C85,405 116,340 151,303 C192,280 212,310 237,332";
+const right = "M70,530 C85,405 116,340 151,303 C202,227 368,225 437,295 C471,330 426,370 383,346";
+const leftBranches = ["M237,332 C256,310 259,282 261,269", "M237,332 C251,358 265,382 283,382"];
+const rightBranches = ["M383,346 C361,318 352,302 348,278", "M383,346 C358,354 345,372 333,386"];
+export function FibroidEmbolization({ progress, beats = 7 }: P) {
+  const select = useSpan(progress, 1, 1, beats),
+    a = useSpan(progress, 2, 2, beats),
+    second = useSpan(progress, 3, 3, beats),
+    b = useSpan(progress, 4, 4, beats),
+    remove = useSpan(progress, 5, 5, beats);
+  const first = useTransform([select, second], ([v, w]) => Number(v) * (1 - Number(w))),
+    opposite = useTransform([second, remove], ([v, w]) => Number(v) * (1 - Number(w)));
+  const firstOn = useBeatWindow(progress, 1, 3, beats),
+    secondOn = useBeatWindow(progress, 3, 5, beats),
+    reduction = useSpan(progress, 5, 5, beats),
+    later = useSpan(progress, 6, 6, beats),
+    size = useRange(later, 1, 0.8),
+    blush = useRange(reduction, 0.7, 0.2);
   return (
     <Frame>
-      {/* uterus */}
-      <path d="M204,214 C246,178 356,178 398,214 C438,250 428,352 372,410 C336,448 268,448 232,410 C176,352 166,250 204,214 Z"
-        fill="rgba(255,255,255,0.035)" stroke={soft} strokeWidth="1.2" />
-      <path d="M204,214 C176,190 156,182 140,186" fill="none" stroke={soft} strokeWidth="1.1" />
-      <path d="M398,214 C426,190 446,182 462,186" fill="none" stroke={soft} strokeWidth="1.1" />
-      <path d="M280,444 C284,486 288,514 292,548" fill="none" stroke={soft} strokeWidth="1.1" opacity="0.6" />
-
-      {/* fibroids of differing size */}
-      <motion.g style={{ scale: size, transformOrigin: "300px 306px" }}>
-        <motion.circle cx="262" cy="278" r="46" fill={blood} style={{ opacity: blush }} />
-        <circle cx="262" cy="278" r="46" fill="none" stroke={soft} strokeWidth="1" />
-        <motion.circle cx="348" cy="342" r="32" fill={blood} style={{ opacity: blush }} />
-        <circle cx="348" cy="342" r="32" fill="none" stroke={soft} strokeWidth="1" />
-        <motion.circle cx="336" cy="242" r="20" fill={blood} style={{ opacity: blush }} />
-      </motion.g>
-
-      <g fill="none" stroke={soft} strokeWidth="1.2" opacity="0.6">
-        <path d={leftFeeder} />
-        <path d={rightFeeder} />
-      </g>
-      <motion.g style={{ opacity: supplied }}>
-        <Flow d={leftFeeder} width={2} dur={2.6} dash="8 22" color="rgba(226,236,248,0.4)" />
-        <Flow d={rightFeeder} width={2} dur={2.9} dash="8 22" color="rgba(226,236,248,0.4)" />
-      </motion.g>
-
-      <motion.path d={leftFeeder} fill="none" stroke={contrast} strokeWidth="2.4" strokeLinecap="round"
-        style={{ pathLength: leftLen, opacity: catheterOpacity }} />
-      <motion.path d={rightFeeder} fill="none" stroke={contrast} strokeWidth="2.4" strokeLinecap="round"
-        style={{ pathLength: rightLen, opacity: catheterOpacity }} />
-
-      <motion.g style={{ opacity: particles }}>
-        {Array.from({ length: 14 }).map((_, i) => (
-          <circle key={i} cx={238 + (i % 7) * 20} cy={268 + Math.floor(i / 7) * 62} r="3.2" fill={stroke} opacity="0.8" />
+      <path
+        d="M199,220 C253,174 361,174 407,223 C450,279 410,380 361,417 L338,438 L334,521 L277,521 L276,438 C225,413 182,346 178,290 C175,256 183,237 199,220 Z"
+        fill="var(--bg-elev)"
+        stroke={soft}
+        strokeWidth="2"
+      />
+      <path
+        d="M199,220 Q162,188 129,203 M407,223 Q442,188 474,203"
+        fill="none"
+        stroke={soft}
+        strokeWidth="3"
+      />
+      <Vessel d={left} width={12} />
+      <Vessel d="M151,303 C202,227 368,225 437,295 C471,330 426,370 383,346" width={12} />
+      {[...leftBranches, ...rightBranches].map((d) => (
+        <Vessel key={d} d={d} width={6} />
+      ))}
+      <motion.g style={{ scale: size, transformOrigin: "304px 322px" }}>
+        {[
+          [261, 269, 37],
+          [348, 278, 27],
+          [305, 378, 39],
+        ].map(([x, y, r]) => (
+          <g key={x}>
+            <motion.circle cx={x} cy={y} r={r} fill={blood} style={{ opacity: blush }} />
+            <circle cx={x} cy={y} r={r} fill="none" stroke={blood} strokeWidth="2" />
+          </g>
         ))}
       </motion.g>
-
-      <motion.g style={{ opacity: startCaption }}><Caption x={300} y={150}>Fibroid blood supply</Caption></motion.g>
-      <motion.g style={{ opacity: endCaption }}><Caption x={300} y={150}>Fibroids shrink over months</Caption></motion.g>
+      <PathDevice d={left} fraction={first} opacity={firstOn} width={2} />
+      <PathDevice d={right} fraction={opposite} opacity={secondOn} width={2} />
+      <EmbolicParticles paths={leftBranches} delivery={a} />
+      <EmbolicParticles paths={rightBranches} delivery={b} />
     </Frame>
   );
 }

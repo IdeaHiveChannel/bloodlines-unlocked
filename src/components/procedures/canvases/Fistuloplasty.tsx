@@ -1,70 +1,51 @@
-import { motion } from "framer-motion";
 import {
-  Frame, Flow, Caption, useSpan, useHoldFrom, useFadeOut, useBeatWindow, useRange,
-  type P, stroke, soft, blood, contrast,
+  Frame,
+  Vessel,
+  Flow,
+  PathDevice,
+  PathBalloon,
+  useSpan,
+  useBeatWindow,
+  useHoldFrom,
+  useTransform,
+  useRange,
+  motion,
+  type P,
+  blood,
 } from "./shared";
-
-/** Fistuloplasty — dialysis access in the forearm.
- *  stenosis at the outflow → wire and balloon → dilatation → thrill restored. */
-export function Fistuloplasty({ progress, beats = 5 }: P) {
-  const n = beats;
-  const b = (k: number) => Math.min(k, n - 1);
-  const wire = useSpan(progress, b(1), b(1), n);
-  const wireOpacity = useBeatWindow(progress, b(1), b(3), n);
-  const balloon = useSpan(progress, b(2), b(2), n);
-  const inflate = useSpan(progress, b(2), b(3), n);
-  const balloonOut = useBeatWindow(progress, b(2), b(3), n);
-  const flow = useHoldFrom(progress, n - 1, n);
-  const poor = useFadeOut(progress, b(3), n);
-  const startCaption = useBeatWindow(progress, 0, 0, n);
-  const endCaption = useHoldFrom(progress, n - 1, n);
-
-  const wireX = useRange(wire, -280, 120);
-  const balloonX = useRange(balloon, -240, 0);
-  const balloonRy = useRange(inflate, 10, 40);
-  const open = useRange(inflate, 1, 0.25);
-
-  const artery = "M40,470 C140,458 218,432 286,388";
-  const vein = "M286,388 C336,354 380,332 566,318";
-
+const artery = "M50,500 C150,488 229,440 286,388";
+const vein = "M286,388 C344,347 424,326 550,312";
+const access = "M302,378 C344,347 424,326 550,312";
+export function Fistuloplasty({ progress, beats = 6 }: P) {
+  const advance = useSpan(progress, 1, 1, beats),
+    withdraw = useSpan(progress, 3, 3, beats),
+    inflate = useSpan(progress, 2, 2, beats);
+  const wire = useTransform([advance, withdraw], ([a, b]) => Number(a) * (1 - Number(b))),
+    wireOn = useBeatWindow(progress, 1, 3, beats);
+  const balloonIn = useTransform(inflate, (v) => Math.min(1, v * 3) * 0.47),
+    balloon = useTransform([balloonIn, withdraw], ([a, b]) => Number(a) * (1 - Number(b)));
+  const radius = useTransform(
+    [inflate, withdraw],
+    ([a, b]) => 4 + 19 * Math.max(0, (Number(a) - 0.33) / 0.67) * (1 - Number(b)),
+  );
+  const on = useBeatWindow(progress, 2, 3, beats),
+    plaque = useRange(inflate, 1, 0.2),
+    flow = useHoldFrom(progress, 4, beats);
   return (
     <Frame>
-      {/* arteriovenous fistula: artery joins the dilated vein */}
-      <path d={artery} fill="none" stroke={soft} strokeWidth="16" opacity="0.16" />
-      <path d={artery} fill="none" stroke={soft} strokeWidth="1.3" />
-      <path d={vein} fill="none" stroke={soft} strokeWidth="26" opacity="0.14" />
-      <path d={vein} fill="none" stroke={soft} strokeWidth="1.3" />
-      <Caption x={140} y={520} anchor="start">Artery</Caption>
-      <Caption x={520} y={272} anchor="end">Fistula vein</Caption>
-
-      {/* outflow stenosis */}
-      <motion.g style={{ scaleY: open, transformOrigin: "410px 326px" }}>
-        <path d="M372,306 C396,332 428,332 452,304 C424,318 398,318 372,306 Z" fill={blood} />
-        <path d="M372,344 C396,320 428,320 452,346 C424,334 398,334 372,344 Z" fill={blood} opacity="0.8" />
+      <Vessel d={artery} width={29} />
+      <Vessel d={vein} width={54} />
+      <motion.g style={{ scaleY: plaque, transformOrigin: "413px 338px" }}>
+        <path d="M376,310 Q413,350 448,306 L448,318 Q413,329 376,322 Z" fill={blood} />
+        <path d="M376,364 Q413,325 448,359 L448,348 Q413,341 376,351 Z" fill={blood} />
       </motion.g>
-
-      <motion.g style={{ opacity: poor }}>
-        <Flow d={`${artery} ${vein}`} width={2} dur={3.2} dash="6 28" color="rgba(226,236,248,0.4)" />
-      </motion.g>
-
-      <motion.g style={{ x: wireX, opacity: wireOpacity }}>
-        <path d="M-300,332 C-100,330 120,326 300,324" fill="none" stroke={contrast} strokeWidth="1.4" />
-        <circle cx="300" cy="324" r="3" fill={contrast} />
-      </motion.g>
-
-      <motion.g style={{ x: balloonX, opacity: balloonOut }}>
-        <line x1="60" y1="326" x2="360" y2="326" stroke={contrast} strokeWidth="3" opacity="0.5" />
-        <motion.ellipse cx="412" cy="326" rx="56" style={{ ry: balloonRy }}
-          fill="color-mix(in oklab, var(--accent) 16%, transparent)" stroke={stroke} strokeWidth="1.4" />
-      </motion.g>
-
+      <circle cx="302" cy="378" r="5" fill="var(--ink-dim)" />
+      <PathDevice d={access} fraction={wire} opacity={wireOn} width={1.7} />
+      <PathBalloon d={access} fraction={balloon} radius={radius} opacity={on} length={34} />
       <motion.g style={{ opacity: flow }}>
-        <Flow d={artery} width={5} dur={1.8} dash="14 22" color="color-mix(in oklab, var(--accent) 62%, transparent)" />
-        <Flow d={vein} width={8} dur={1.7} dash="18 26" color="color-mix(in oklab, var(--accent) 62%, transparent)" />
+        <Flow d={artery} width={3} />
+        <Flow d={vein} width={5} />
       </motion.g>
-
-      <motion.g style={{ opacity: startCaption }}><Caption x={412} y={230}>Outflow narrowing</Caption></motion.g>
-      <motion.g style={{ opacity: endCaption }}><Caption x={412} y={230}>Access working again</Caption></motion.g>
     </Frame>
   );
 }

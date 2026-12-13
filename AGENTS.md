@@ -18,3 +18,6 @@
 - The homepage uses a dedicated image-led credential presentation fed by the shared registry; About and Media retain the full gallery so homepage layout changes do not affect their inventories.
 - Keep the mobile menu's contact actions outside its independently scrolling link list so expanded groups cannot push booking offscreen.
 - Disable homepage copy and portrait scroll transforms below the desktop breakpoint to keep mobile framing stable; use fully labelled anatomy buttons as the touch alternative to diagram hotspots.
+- Homepage procedure scenes and both languages share explicit stages from the procedure-stage registry; use one stage index for captions and scene progress to prevent timing drift.
+- Measure device shafts, tips, retrieval and embolic trajectories against their SVG vessel paths; unique SVG identifiers and offscreen-paused flow prevent scene interference.
+- Keep procedure chapters stage-selectable without scroll pinning on mobile or reduced motion; desktop scroll and manual controls share the same progress value.

@@ -1,67 +1,73 @@
-import { motion } from "framer-motion";
 import {
-  Frame, Flow, Caption, useSpan, useHoldFrom, useFadeOut, useBeatWindow, useRange,
-  type P, stroke, soft, blood, contrast,
+  Frame,
+  Vessel,
+  Flow,
+  PathDevice,
+  EmbolicParticles,
+  useSpan,
+  useBeatWindow,
+  useRange,
+  useTransform,
+  motion,
+  type P,
+  soft,
+  blood,
 } from "./shared";
-
-/** Prostate artery embolization — enlarged gland compressing the urethra.
- *  obstruction → prostatic artery selected → particles → gland softens and shrinks → stream improves. */
-export function ProstateEmbolization({ progress, beats = 5 }: P) {
-  const n = beats;
-  const b = (k: number) => Math.min(k, n - 1);
-  const select = useSpan(progress, b(1), b(1), n);
-  const catheterOpacity = useBeatWindow(progress, b(1), b(3), n);
-  const particles = useSpan(progress, b(2), b(2), n);
-  const shrink = useSpan(progress, b(3), n - 1, n);
-  const supplied = useFadeOut(progress, b(3), n);
-  const startCaption = useBeatWindow(progress, 0, 0, n);
-  const endCaption = useHoldFrom(progress, b(3), n);
-
-  const catheterLen = useRange(select, 0, 1);
-  const gland = useRange(shrink, 1, 0.74);
-  const blush = useRange(shrink, 0.7, 0.14);
-  const channel = useRange(shrink, 3, 15);
-
-  const feeder = "M64,516 C150,494 218,462 268,418 C300,390 320,372 336,362";
-
+const left = "M70,520 C90,414 115,318 150,300 C192,291 210,322 238,341";
+const right = "M70,520 C90,414 115,318 150,300 C202,236 352,231 438,284 C475,308 441,350 377,343";
+const leftBranches = ["M238,341 C261,325 280,321 289,339", "M238,341 C260,366 275,399 290,402"];
+const rightBranches = ["M377,343 C353,323 332,326 325,341", "M377,343 C357,370 345,390 326,402"];
+export function ProstateEmbolization({ progress, beats = 7 }: P) {
+  const first = useSpan(progress, 1, 1, beats),
+    deliveryA = useSpan(progress, 2, 2, beats),
+    second = useSpan(progress, 3, 3, beats),
+    deliveryB = useSpan(progress, 4, 4, beats);
+  const firstOut = useTransform(second, (v) => 1 - v),
+    firstFraction = useTransform([first, firstOut], ([a, b]) => Number(a) * Number(b));
+  const removal = useSpan(progress, 5, 5, beats),
+    secondFraction = useTransform([second, removal], ([a, b]) => Number(a) * (1 - Number(b)));
+  const firstOn = useBeatWindow(progress, 1, 3, beats),
+    secondOn = useBeatWindow(progress, 3, 5, beats),
+    late = useSpan(progress, 6, 6, beats),
+    size = useRange(late, 1, 0.87),
+    channel = useRange(late, 4, 7);
+  const reduction = useSpan(progress, 5, 5, beats),
+    blush = useRange(reduction, 0.5, 0.1);
   return (
     <Frame>
-      {/* bladder */}
-      <path d="M226,150 C300,116 388,128 420,180 C444,220 424,262 372,276 C316,290 254,282 228,248 C208,222 210,178 226,150 Z"
-        fill="rgba(255,255,255,0.03)" stroke={soft} strokeWidth="1.2" />
-      <Caption x={324} y={124}>Bladder</Caption>
-
-      {/* enlarged prostate around the urethra */}
-      <motion.g style={{ scale: gland, transformOrigin: "324px 372px" }}>
-        <path d="M244,338 C266,290 382,290 404,338 C424,384 396,436 324,442 C252,436 224,384 244,338 Z"
-          fill="rgba(255,255,255,0.05)" stroke={soft} strokeWidth="1.2" />
-        <motion.path d="M244,338 C266,290 382,290 404,338 C424,384 396,436 324,442 C252,436 224,384 244,338 Z"
-          fill={blood} style={{ opacity: blush }} />
+      <path
+        d="M210,160 C250,108 359,100 397,156 C440,222 383,263 301,264 C229,264 175,222 210,160 Z"
+        fill="var(--bg-elev)"
+        stroke={soft}
+        strokeWidth="2"
+      />
+      <motion.g style={{ scale: size, transformOrigin: "308px 366px" }}>
+        <ellipse
+          cx="308"
+          cy="366"
+          rx="88"
+          ry="66"
+          fill="var(--bg-elev-2)"
+          stroke={soft}
+          strokeWidth="2"
+        />
+        <motion.ellipse cx="308" cy="366" rx="86" ry="64" fill={blood} style={{ opacity: blush }} />
       </motion.g>
-
-      {/* urethra — a compressed channel that opens */}
-      <motion.path d="M324,276 L324,556" fill="none" stroke="rgba(226,236,248,0.75)" strokeLinecap="round"
-        style={{ strokeWidth: channel, opacity: 0.5 }} />
-
-      <g fill="none" stroke={soft} strokeWidth="1.2" opacity="0.65">
-        <path d={feeder} />
-        <path d="M268,418 C296,436 312,444 330,448" />
-      </g>
-      <motion.g style={{ opacity: supplied }}>
-        <Flow d={feeder} width={2.2} dur={2.6} dash="8 22" color="rgba(226,236,248,0.4)" />
-      </motion.g>
-
-      <motion.path d={feeder} fill="none" stroke={contrast} strokeWidth="2.6" strokeLinecap="round"
-        style={{ pathLength: catheterLen, opacity: catheterOpacity }} />
-
-      <motion.g style={{ opacity: particles }}>
-        {Array.from({ length: 12 }).map((_, i) => (
-          <circle key={i} cx={272 + (i % 6) * 20} cy={344 + Math.floor(i / 6) * 44} r="3.2" fill={stroke} opacity="0.8" />
-        ))}
-      </motion.g>
-
-      <motion.g style={{ opacity: startCaption }}><Caption x={324} y={504}>Compressed channel</Caption></motion.g>
-      <motion.g style={{ opacity: endCaption }}><Caption x={324} y={504}>Gland softens, channel opens</Caption></motion.g>
+      <motion.path
+        d="M308,264 L308,530"
+        stroke="var(--ink-dim)"
+        fill="none"
+        strokeWidth={channel}
+      />
+      <Vessel d={left} width={12} />
+      <Vessel d="M150,300 C202,236 352,231 438,284 C475,308 441,350 377,343" width={12} />
+      {[...leftBranches, ...rightBranches].map((d) => (
+        <Vessel key={d} d={d} width={6} />
+      ))}
+      <PathDevice d={left} fraction={firstFraction} opacity={firstOn} width={2} />
+      <PathDevice d={right} fraction={secondFraction} opacity={secondOn} width={2} />
+      <EmbolicParticles paths={leftBranches} delivery={deliveryA} />
+      <EmbolicParticles paths={rightBranches} delivery={deliveryB} />
     </Frame>
   );
 }

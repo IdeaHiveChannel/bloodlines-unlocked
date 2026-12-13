@@ -1,0 +1,40 @@
+# Homepage procedure illustration review
+
+Status: Educational diagrams implemented; Dr. Sagar's clinical sign-off has not been supplied.
+
+## Common corrections
+- One explicit stage controller drives each scene and its English/Malayalam explanation.
+- Device tips and shafts use the same measured vessel route. Embolic particles stay within selected distal branches.
+- Mobile and reduced-motion visitors use static/selectable chapters; desktop visitors can use scroll or stage controls.
+- Illustrations are labelled as simplified, not patient imaging or evidence of a clinical outcome.
+
+## Procedure-specific review required
+| Procedure | Illustrated technique | Confirm with Dr. Sagar |
+|---|---|---|
+| Angioplasty | Wire, balloon, plaque compression, stent, deflation/removal | Device choice and stent sequence for the representative case; stenting is not universal |
+| Thrombectomy | Microcatheter crossing, retriever deployment, retrieval toward aspiration catheter | Selected retrieval technique and safe clinical wording; no guaranteed neurological recovery |
+| EVAR | Iliac delivery, infrarenal main body, opposite limb, graft flow | Seal zones and device configuration; simplified graft depiction is not an implant specification |
+| Laser ablation | Upward placement, tumescent protection, downward energy withdrawal | Access, junction clearance and thermal technique; ulcer healing is delayed and variable |
+| TACE | Selective hepatic catheterization and drug-eluting bead delivery | Drug-eluting bead example versus other TACE methods; response needs follow-up |
+| Microwave ablation | Connected antenna and intended treatment zone | Target, active antenna position and intended margin; no claim of guaranteed tumour eradication |
+| Coiling | Connected sac neck, microcatheter into sac, retained coils | Sac geometry and device assistance; follow-up may identify residual filling |
+| Thyroid ablation | Trans-isthmic moving-shot example | Anatomical danger areas, technique and benign assessment; size/function outcomes vary |
+| Genicular embolization | Selected branch and distal particle travel | Selected vascular territory and endpoint; improvement in pain is not guaranteed |
+| Fistuloplasty | Direct fistula venous access, wire, balloon, deflation | Fistula anatomy and balloon position/size; dialysis team confirms usability |
+| TIPS | Hepatic access, portal puncture, covered intrahepatic shunt | Shunt endpoints, access and pressure assessment; complication and response monitoring |
+| PAE | Sequential bilateral arterial selection and embolization | Branch variants/non-target protection; sexual and urinary outcomes vary |
+| UFE | Sequential bilateral uterine embolization | Vascular variants and embolization endpoint; fertility outcomes vary |
+
+## Public source registry
+References for all 13 illustrations are maintained in the shared clinical-source registry and linked from each homepage chapter. They provide background guidance, not clinician approval or evidence of outcomes in this practice.
+
+## Sign-off fields
+For each procedure record clinical reviewer, date, approved/corrected anatomy and steps, approved English wording and independently checked Malayalam meaning. Do not mark reviewed until this information is supplied.
+
+## Implementation verification
+- All 13 scenes and every selectable stage exercised in English and Malayalam at phone (390 × 844), tablet (971 × 720) and desktop (1280 × 1800) sizes.
+- Reduced-motion English and Malayalam stage selection checked for all 13 scenes.
+- Forward/backward desktop scrolling checked for all 13 scenes in both languages; keyboard controls and procedure-page links exercised.
+- Initial, intermediate and completed frames captured; corrected a balloon transform defect found during visual inspection.
+- Focused stage/path tests and existing review tests: 13 passing tests; preview build OK.
+- Clinical sign-off remains outstanding; these checks establish rendering and control behavior, not medical certification.

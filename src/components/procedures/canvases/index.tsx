@@ -14,9 +14,13 @@ import { Fistuloplasty } from "./Fistuloplasty";
 import { Tips } from "./Tips";
 import { ProstateEmbolization } from "./ProstateEmbolization";
 import { FibroidEmbolization } from "./FibroidEmbolization";
+import { SceneContext } from "./shared";
 
 /** Each procedure gets its own anatomy, device and sequence — never a shared template. */
-const scenes: Record<Storyboard, (p: { progress: MotionValue<number>; beats?: number }) => ReactElement> = {
+const scenes: Record<
+  Storyboard,
+  (p: { progress: MotionValue<number>; beats?: number }) => ReactElement
+> = {
   angioplasty: Angioplasty,
   thrombectomy: Thrombectomy,
   evar: Evar,
@@ -36,17 +40,24 @@ export function StoryboardCanvas({
   storyboard,
   progress,
   beats,
+  active = false,
+  title = "",
+  description = "",
 }: {
   storyboard?: Storyboard;
   progress: MotionValue<number>;
   beats?: number;
+  active?: boolean;
+  title?: string;
+  description?: string;
 }) {
   const Scene = storyboard ? scenes[storyboard] : undefined;
   if (!Scene) return null;
   return (
-    <div className="absolute inset-0">
-      <Scene progress={progress} beats={beats} />
-    </div>
+    <SceneContext.Provider value={{ active, title, description }}>
+      <div className="absolute inset-0">
+        <Scene progress={progress} beats={beats} />
+      </div>
+    </SceneContext.Provider>
   );
 }
-
