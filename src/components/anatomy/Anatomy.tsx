@@ -3,9 +3,9 @@ import { useTx } from "@/lib/i18n/tx";
 import { LocaleLink } from "../../components/locale-link";
 import { trackEvent } from "../../lib/analytics";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "../ui/button";
 
 import {
   conditionsByRegion,
@@ -190,36 +190,7 @@ export function Anatomy() {
   const t = useT();
   const tx = useTx();
   const [active, setActive] = useState<Region>("brain");
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [showLeftArrow, setShowLeftArrow] = useState(false);
-  const [showRightArrow, setShowRightArrow] = useState(true);
-
-  const checkScroll = () => {
-    if (scrollRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
-      setShowLeftArrow(scrollLeft > 10);
-      setShowRightArrow(scrollLeft < scrollWidth - clientWidth - 10);
-    }
-  };
-
-  useEffect(() => {
-    checkScroll();
-    window.addEventListener("resize", checkScroll);
-    return () => window.removeEventListener("resize", checkScroll);
-  }, []);
-
-  const scroll = (direction: "left" | "right") => {
-    if (scrollRef.current) {
-      const { clientWidth } = scrollRef.current;
-      const scrollAmount = clientWidth * 0.8;
-      scrollRef.current.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
-
-  const spot = hotspots.find((h) => h.id === active)!;
+  const spot = hotspots.find((h) => h.id === active) ?? hotspots[0];
   const guide = regionGuide[active];
 
   // Access specific translations from the new "anatomy" object
@@ -227,7 +198,7 @@ export function Anatomy() {
 
 
   return (
-    <section data-motion-skip className="relative bg-[#050B16] section-y overflow-hidden">
+    <section data-motion-skip className="relative bg-background section-y overflow-hidden">
       <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div className="max-w-2xl">
@@ -307,7 +278,7 @@ export function Anatomy() {
                     strokeLinejoin="round"
                     style={{ filter: "drop-shadow(0 0 10px var(--accent))" }}
                   >
-                    {spot.organ}
+                    {spot?.organ}
                   </motion.g>
                 </AnimatePresence>
 
@@ -331,11 +302,11 @@ export function Anatomy() {
                       key={h.id}
                       to={guideSlug ? "/conditions/$slug" : "/conditions"}
                       {...(guideSlug ? { params: { slug: guideSlug } } : {})}
-                      onPointerEnter={() => setActive(h.id)}
+                      onPointerEnter={(event) => { if (event.pointerType === "mouse") setActive(h.id); }}
                       onFocus={() => setActive(h.id)}
                       onClick={(e) => {
                         // On mobile/tablet, prevent navigation on first tap if it's just selecting the region
-                        if (window.innerWidth < 1024 && active !== h.id) {
+                        if (window.innerWidth < 1024) {
                           e.preventDefault();
                         } else {
                           trackEvent("select_anatomy_region", {
@@ -350,6 +321,7 @@ export function Anatomy() {
                       tabIndex={0}
                       role="button"
                       aria-label={labelText}
+                      data-anatomy-hotspot={h.id}
                       style={{ outline: "none" }}
                       data-cursor="link"
                       className="cursor-pointer"
@@ -444,66 +416,30 @@ export function Anatomy() {
               </svg>
             </div>
             
-            {/* Mobile Selection Tape - for horizontal scroll/quick picking */}
-            {/* Selection Buttons - slidable with arrows */}
-            <div className="relative mt-8 lg:hidden group">
-              {showLeftArrow && (
-                <button
-                  onClick={() => scroll("left")}
-                  className="absolute left-0 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white backdrop-blur-sm border border-white/10"
-                  aria-label="Scroll left"
+            <div role="group" aria-label={t.anatomy.h2} className="mt-5 grid grid-cols-2 gap-2 lg:hidden">
+              {hotspots.map((h) => (
+                <Button
+                  key={h.id}
+                  type="button"
+                  variant="outline"
+                  onClick={() => setActive(h.id)}
+                  aria-pressed={active === h.id}
+                  aria-controls="anatomy-region-details"
+                  data-anatomy-region={h.id}
+                  className={`h-auto min-h-12 min-w-0 justify-start whitespace-normal rounded-lg px-3 py-3 text-left text-sm leading-snug transition-colors ${
+                    active === h.id
+                      ? "border-primary bg-primary/10 text-foreground ring-1 ring-primary/30"
+                      : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
+                  }`}
                 >
-                  <ChevronLeft size={20} />
-                </button>
-              )}
-              
-              <div
-                ref={scrollRef}
-                onScroll={checkScroll}
-                className="flex overflow-x-auto scrollbar-none gap-2 px-2 py-1 snap-x snap-mandatory"
-                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-              >
-                {hotspots.map((h) => {
-                  const labelText = t.anatomy.regions[h.id].label;
-                  const shortLabel = labelText.split(' ')[0];
-                  return (
-                    <button
-                      key={h.id}
-                      onClick={() => {
-                        setActive(h.id);
-                        // Center the clicked button
-                        const btn = document.getElementById(`btn-${h.id}`);
-                        if (btn) {
-                          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-                        }
-                      }}
-                      id={`btn-${h.id}`}
-                      className={`flex-shrink-0 snap-center rounded-full border px-5 py-2.5 text-caption transition-all whitespace-nowrap ${
-                        active === h.id 
-                          ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--ink)] ring-1 ring-[var(--accent)]/30" 
-                          : "border-white/10 bg-white/5 text-[var(--ink-dim)] hover:bg-white/10"
-                      }`}
-                    >
-                      {shortLabel}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {showRightArrow && (
-                <button
-                  onClick={() => scroll("right")}
-                  className="absolute right-0 top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white backdrop-blur-sm border border-white/10"
-                  aria-label="Scroll right"
-                >
-                  <ChevronRight size={20} />
-                </button>
-              )}
+                  {t.anatomy.regions[h.id].label}
+                </Button>
+              ))}
             </div>
           </div>
 
           {/* Region Details Panel */}
-          <div className="lg:col-span-7">
+          <div id="anatomy-region-details" className="min-w-0 lg:col-span-7">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active}

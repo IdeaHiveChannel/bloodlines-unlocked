@@ -24,7 +24,7 @@ export function Hero() {
     <section
       ref={ref}
       data-motion-skip
-      className="relative min-h-[calc(100svh-var(--ticker-h))] w-full overflow-hidden bg-[#050B16] lg:h-[calc(100dvh-var(--ticker-h))] lg:min-h-[720px]"
+      className="home-hero relative w-full overflow-hidden bg-background lg:h-[calc(100dvh-var(--ticker-h))] lg:min-h-[720px]"
     >
       {/* Layer 1: cinematic bg */}
       <motion.div style={reduced ? undefined : { scale: bgScale }} className="absolute inset-0">
@@ -37,26 +37,27 @@ export function Hero() {
 
       {/* Content grid */}
 
-      <div className="shell relative z-10 flex h-full flex-col pt-28 pb-12 sm:pt-36 lg:flex-row lg:items-center lg:gap-12 lg:pt-32 lg:pb-16">
+      <div className="home-hero-grid shell relative z-10 grid h-full min-w-0 grid-cols-1 gap-4 pb-8 pt-24 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] sm:gap-x-6 sm:pt-32 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center lg:gap-x-12 lg:pt-32 lg:pb-16">
         {/* Left: content */}
-        <motion.div style={reduced ? undefined : { y: headlineY, opacity: headlineOpacity }} className="lg:w-[60%]">
+        <motion.div style={reduced ? undefined : { y: headlineY, opacity: headlineOpacity }} className="home-hero-copy min-w-0">
           <div className="flex items-center gap-3 html-ml:lg:gap-2">
             <span className="size-1.5 shrink-0 rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--accent)]" />
             <h2 className="text-label html-ml:lg:text-[0.7rem]">{tx(t.hero.eyebrow)}</h2>
           </div>
-          <h1 className="mt-4 text-h1 sm:mt-5 text-balance font-bold leading-[1.1] tracking-tight text-white lg:text-[2.85rem] html-ml:lg:text-[2.4rem] html-ml:lg:leading-[1.3] whitespace-pre-line">
+          <h1 className="mt-3 text-h1 sm:mt-5 text-balance font-bold leading-[1.1] tracking-normal text-foreground lg:text-[2.85rem] html-ml:lg:text-[2.4rem] html-ml:lg:leading-[1.3] whitespace-pre-line">
             {tx(t.hero.h1)}
           </h1>
-          <div className="mt-4 text-h3 font-medium text-[var(--ink-dim)] lg:text-[1.5rem] html-ml:lg:text-[1.3rem]">
+          <div className="mt-3 text-h3 font-medium text-muted-foreground lg:text-[1.5rem] html-ml:lg:text-[1.3rem]">
             {tx(t.hero.location)}
           </div>
-          <p className="mt-5 max-w-xl text-body font-medium text-[color-mix(in_oklab,var(--accent)_85%,white)] sm:mt-8 lg:text-[1.0625rem] html-ml:lg:text-[0.95rem] html-ml:lg:leading-relaxed whitespace-pre-line">
+          <p className="mt-3 max-w-xl text-body font-medium text-primary sm:mt-5 lg:text-[1.0625rem] html-ml:lg:text-[0.95rem] html-ml:lg:leading-relaxed whitespace-pre-line">
             {tx(t.hero.supporting)}
           </p>
           <p className="mt-3 max-w-lg text-body leading-relaxed text-[var(--ink-dim)] hidden sm:block lg:text-[1rem] html-ml:lg:text-[0.9rem] html-ml:lg:leading-relaxed">
             {tx(t.hero.description)}
           </p>
-          <div className="mt-6 flex flex-col gap-3 xs:flex-row xs:flex-wrap xs:items-center xs:gap-5">
+        </motion.div>
+          <div className="home-hero-actions flex min-w-0 flex-col gap-3 sm:col-start-1 sm:row-start-2 sm:items-start lg:flex-row lg:flex-wrap lg:items-center lg:gap-5">
             <LocaleLink to="/contact" data-cursor="link" className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[var(--accent)] px-8 py-3.5 text-button text-white shadow-[0_0_20px_rgba(var(--accent-rgb),0.3)] hover:brightness-110 transition-all">
               {tx(t.hero.secondaryCTA)}
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -66,11 +67,10 @@ export function Hero() {
               <ArrowRight size={16} className="opacity-0 -ml-2 transition-all group-hover:opacity-100 group-hover:ml-0" />
             </LocaleLink>
           </div>
-        </motion.div>
 
         {/* Right: portrait */}
-        <motion.div style={reduced ? undefined : { y: portraitY, scale: portraitScale }} className="relative mt-6 flex-1 lg:mt-0 lg:w-[40%] flex flex-col justify-center min-h-[240px] sm:min-h-[320px] lg:min-h-0">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[240px] sm:max-w-[300px] lg:aspect-auto lg:h-[500px] lg:max-w-[380px]">
+        <motion.div style={reduced ? undefined : { y: portraitY, scale: portraitScale }} className="home-hero-portrait relative row-start-2 flex min-w-0 justify-center sm:col-start-2 sm:row-span-2 sm:row-start-1 lg:self-center">
+          <div className="home-hero-portrait-frame relative mx-auto h-[184px] w-full max-w-[240px] sm:h-[320px] sm:max-w-[300px] lg:h-[500px] lg:max-w-[380px]">
             <img src={portraitAsset.url} alt={tx("Dr. Mandeep Sagar, interventional radiologist")}
               className="absolute inset-0 h-full w-full object-contain object-bottom select-none"
               style={{

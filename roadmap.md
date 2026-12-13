@@ -1,4 +1,8 @@
 # Roadmap
+- [x] Balance the mobile homepage portrait and first-view layout
+- [x] Make anatomy region selection easy with large, fully labelled touch controls
+- [x] Keep mobile menu booking, WhatsApp and Call visible while sections scroll
+- [x] Verify these changes on English/Malayalam phone, tablet and desktop layouts
 - [x] Improve homepage credential showcase with larger photographs and verify image viewing on mobile and laptop
 - [ ] Verify published sources for user-supplied fetal transfusion and placental chorioangioma team cases before public attribution
 - [ ] Create bilingual patient-focused ChatGPT/AI reference hub covering existing treatment guides

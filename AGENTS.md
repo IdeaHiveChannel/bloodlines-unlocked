@@ -16,3 +16,5 @@
 - Generate AI-readable content from public content modules without runtime timestamps or inferred anatomical mappings, to prevent fabricated freshness and medical classifications.
 - Public credential photos/certificates and their descriptions live only in src/lib/credentials.ts (journey + showcase); pages, JSON-LD ImageObjects and sitemap image entries all derive from it, so captions stay consistent.
 - The homepage uses a dedicated image-led credential presentation fed by the shared registry; About and Media retain the full gallery so homepage layout changes do not affect their inventories.
+- Keep the mobile menu's contact actions outside its independently scrolling link list so expanded groups cannot push booking offscreen.
+- Disable homepage copy and portrait scroll transforms below the desktop breakpoint to keep mobile framing stable; use fully labelled anatomy buttons as the touch alternative to diagram hotspots.

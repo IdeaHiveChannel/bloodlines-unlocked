@@ -8,6 +8,7 @@ import { useTx } from "../lib/i18n/tx";
 import { useSiteNav, type NavGroup } from "../lib/nav";
 import { LanguageToggle } from "./language-toggle";
 import { contact, whatsappLink, whatsappMessages } from "../lib/contact";
+import { Button } from "./ui/button";
 
 const focusables = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -102,7 +103,8 @@ export function Navigation() {
 
       <AnimatePresence>
         {open && (
-          <motion.div id="mobile-navigation" ref={dialogRef} role="dialog" aria-modal="true" aria-label={tx("Primary navigation")} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }} className="mobile-nav-panel fixed inset-0 z-[80] overflow-y-auto bg-[#050B16]/98 px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[calc(var(--ticker-h)+6.75rem)] backdrop-blur-xl lg:hidden">
+          <motion.div id="mobile-navigation" ref={dialogRef} role="dialog" aria-modal="true" aria-label={tx("Primary navigation")} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }} className="mobile-nav-panel fixed inset-0 z-[80] flex flex-col overflow-hidden bg-background/98 pt-[calc(var(--ticker-h)+6.75rem)] backdrop-blur-xl lg:hidden">
+            <div className="mobile-nav-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6">
             <motion.div initial={reduceMotion ? false : "hidden"} animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.065, delayChildren: 0.08 } } }} className="mx-auto max-w-xl">
               <MenuLabel>{tx("Primary navigation")}</MenuLabel>
               <div className="mt-3 divide-y divide-white/[0.07] border-y border-white/[0.08]">
@@ -112,23 +114,19 @@ export function Navigation() {
                 <PrimaryLink to={secondOpinion.to} onClick={close}>{secondOpinion.label}</PrimaryLink>
               </div>
 
-              <motion.div variants={itemVariants} className="mt-7">
-                <LocaleLink to={book.to} onClick={close} className="flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90">{book.label}</LocaleLink>
-              </motion.div>
-
-              <motion.div variants={itemVariants} className="mt-6">
-                <MenuLabel>{tx("Contact options")}</MenuLabel>
-                <div className="mt-3 grid grid-cols-2 gap-3">
-                  <a href={whatsappLink(whatsappMessages.general)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3 text-sm"><MessageCircle className="size-4 text-[var(--accent)]" />{tx("WhatsApp")}</a>
-                  <a href={contact.phoneHref} className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3 text-sm"><Phone className="size-4 text-[var(--accent)]" />{tx("Call")}</a>
-                </div>
-              </motion.div>
-
               <motion.div variants={itemVariants} className="mt-7 border-t border-white/[0.08] pt-6">
                 <MenuLabel>{tx("Language")}</MenuLabel>
                 <div className="mt-3"><LanguageToggle /></div>
               </motion.div>
             </motion.div>
+            </div>
+            <div className="mobile-nav-actions shrink-0 border-t border-border bg-background px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <div className="mx-auto grid max-w-xl grid-cols-2 gap-2">
+                <Button asChild className="col-span-2 h-auto min-h-12 whitespace-normal rounded-full px-4 py-3 text-center"><LocaleLink to={book.to} onClick={close}>{book.label}</LocaleLink></Button>
+                <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal rounded-lg px-3 py-2"><a href={whatsappLink(whatsappMessages.general)} target="_blank" rel="noreferrer"><MessageCircle />{tx("WhatsApp")}</a></Button>
+                <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal rounded-lg px-3 py-2"><a href={contact.phoneHref}><Phone />{tx("Call")}</a></Button>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -151,12 +149,12 @@ function PrimaryLink({ to, onClick, children }: { to: string; onClick: () => voi
 function MobileGroup({ group, expanded, onToggle, onNavigate, reduceMotion }: { group: NavGroup; expanded: boolean; onToggle: () => void; onNavigate: () => void; reduceMotion: boolean }) {
   return (
     <motion.div variants={itemVariants}>
-      <button type="button" onClick={onToggle} aria-expanded={expanded} className="flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left text-[1.05rem] font-medium leading-snug transition-colors hover:text-[var(--accent)]">
-        <span>{group.label}</span><ChevronDown className={`size-4 shrink-0 transition-transform ${expanded ? "rotate-180 text-[var(--accent)]" : "text-[var(--ink-dim)]"}`} />
-      </button>
+      <Button variant="ghost" type="button" onClick={onToggle} aria-expanded={expanded} aria-controls={`mobile-group-${group.key}`} className="grid h-auto min-h-14 w-full grid-cols-[minmax(0,1fr)_auto] gap-4 rounded-none px-0 py-3 text-left text-[1.05rem] font-medium leading-snug hover:bg-transparent hover:text-primary">
+        <span className="min-w-0">{group.label}</span><ChevronDown className={`size-4 shrink-0 transition-transform ${expanded ? "rotate-180 text-primary" : "text-muted-foreground"}`} />
+      </Button>
       <AnimatePresence initial={false}>
         {expanded && (
-          <motion.div initial={reduceMotion ? false : { height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.16, 1, 0.3, 1] }} className="overflow-hidden">
+          <motion.div id={`mobile-group-${group.key}`} initial={reduceMotion ? false : { height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.16, 1, 0.3, 1] }} className="overflow-hidden">
             <div className="grid gap-1 pb-4 pl-3 sm:grid-cols-2">
               {group.links.map((link) => <LocaleLink key={`${link.to}-${link.label}`} to={link.to} onClick={onNavigate} className="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm leading-snug text-[var(--ink-dim)] transition-colors hover:bg-white/[0.04] hover:text-white">{link.label}</LocaleLink>)}
             </div>
