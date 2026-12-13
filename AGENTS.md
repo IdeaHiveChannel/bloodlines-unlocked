@@ -20,4 +20,4 @@
 - Disable homepage copy and portrait scroll transforms below the desktop breakpoint to keep mobile framing stable; use fully labelled anatomy buttons as the touch alternative to diagram hotspots.
 - Homepage procedure scenes and both languages share explicit stages from the procedure-stage registry; use one stage index for captions and scene progress to prevent timing drift.
 - Measure device shafts, tips, retrieval and embolic trajectories against their SVG vessel paths; unique SVG identifiers and offscreen-paused flow prevent scene interference.
-- Keep procedure chapters stage-selectable without scroll pinning on mobile or reduced motion; desktop scroll and manual controls share the same progress value.
+- Drive homepage procedure chapters exclusively from page scroll on every screen size, with no manual stage controls; reduced-motion visitors get an unpinned complete stage list to preserve access without animation.

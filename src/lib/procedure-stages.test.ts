@@ -22,7 +22,7 @@ describe("procedure stage controller", () => {
     expect(stageIndex(1.2, 6)).toBe(5);
     expect(stageIndex(-0.2, 6)).toBe(0);
   });
-  it("manual selection never crosses into the next explanation", () => {
+  it("scroll stage midpoints never cross into the next explanation", () => {
     for (const stages of Object.values(procedureStages)) {
       stages.forEach((_, i) => {
         expect(stageIndex(stageProgress(i, stages.length), stages.length)).toBe(i);

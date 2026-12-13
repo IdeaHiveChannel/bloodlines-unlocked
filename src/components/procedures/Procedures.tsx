@@ -2,17 +2,14 @@ import { useLocale, useT } from "@/lib/i18n/react";
 import { LocaleLink } from "../../components/locale-link";
 import { useEffect, useRef, useState } from "react";
 import {
-  animate,
   useInView,
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
 } from "framer-motion";
-import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
-import { Button } from "../ui/button";
 import { procedures, type Storyboard } from "../../lib/content";
-import { procedureStages, stageIndex, stageProgress } from "../../lib/procedure-stages";
+import { procedureStages, stageIndex } from "../../lib/procedure-stages";
 import { StoryboardCanvas } from "./canvases";
 import { procedureAnimationSources } from "../../lib/seo/clinical-sources";
 
@@ -73,56 +70,31 @@ function ProcedureStory({
     reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const active = useInView(ref, { amount: "some", margin: "0px" });
-  const [desktop, setDesktop] = useState(false);
-  const [manual, setManual] = useState<number | null>(null);
   const [current, setCurrent] = useState(0);
   const progress = useMotionValue(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const stages = procedureStages[storyboard];
   const stage = stages[current] ?? stages[0];
-  const scrollMode = desktop && !reduced;
-  const animation = useRef<ReturnType<typeof animate> | null>(null);
+  const scrollMode = !reduced;
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 1024px)");
-    const update = () => setDesktop(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  useEffect(() => {
-    if (manual !== null) return;
-    progress.set(scrollMode ? scrollYProgress.get() : stageProgress(0, stages.length));
-  }, [scrollMode, manual, progress, scrollYProgress, stages.length]);
-  useEffect(() => () => animation.current?.stop(), []);
+    const value = reduced ? 1 : scrollYProgress.get();
+    progress.set(value);
+    setCurrent(stageIndex(value, stages.length));
+  }, [reduced, progress, scrollYProgress, stages.length]);
   useMotionValueEvent(scrollYProgress, "change", (value) => {
-    if (scrollMode && manual === null) progress.set(value);
+    if (!reduced) progress.set(value);
   });
   useMotionValueEvent(progress, "change", (value) => setCurrent(stageIndex(value, stages.length)));
-  const select = (value: number) => {
-    const next = Math.max(0, Math.min(stages.length - 1, value));
-    animation.current?.stop();
-    setManual(next);
-    // Text switches only when the matching visual stage boundary is reached.
-    const target = stageProgress(next, stages.length);
-    if (reduced) progress.set(target);
-    else animation.current = animate(progress, target, { duration: 0.6, ease: "easeInOut" });
-  };
-  const resume = () => {
-    animation.current?.stop();
-    setManual(null);
-    progress.set(scrollYProgress.get());
-  };
   const source = procedureAnimationSources[storyboard];
   if (!stage) return null;
-  const previousLabel = ml ? "മുൻ ഘട്ടം" : "Previous stage";
-  const nextLabel = ml ? "അടുത്ത ഘട്ടം" : "Next stage";
   return (
     <div
       ref={ref}
       data-procedure-story={slug}
+      data-testid={`procedure-story-${slug}`}
       data-current-stage={current}
       data-stage-count={stages.length}
-      className={`procedure-chapter border-t border-border ${scrollMode ? "procedure-scroll-mode" : "procedure-step-mode"}`}
+      className={`procedure-chapter border-t border-border ${scrollMode ? "procedure-scroll-mode" : "procedure-reading-mode"}`}
     >
       <div className="procedure-sticky">
         <div className="procedure-layout shell grid min-w-0 items-center gap-6 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
@@ -151,9 +123,9 @@ function ProcedureStory({
           </div>
           <div className="min-w-0 lg:col-start-1 lg:row-start-2">
             <div
-              className="procedure-explanation"
+              className={`procedure-explanation ${reduced ? "hidden" : ""}`}
               id={`procedure-stage-${slug}`}
-              aria-live={manual === null ? "off" : "polite"}
+              aria-live="off"
               aria-atomic="true"
             >
               <p className="text-xs font-medium text-primary">
@@ -166,67 +138,29 @@ function ProcedureStory({
                 {ml ? stage.textMl : stage.text}
               </p>
             </div>
-            <div
-              className="procedure-stage-controls mt-4 flex min-w-0 items-center gap-2"
-              role="group"
-              aria-label={name}
-            >
-              <Button
-                variant="outline"
-                size="icon"
-                className="size-11 shrink-0"
-                aria-label={previousLabel}
-                title={previousLabel}
-                aria-controls={`procedure-stage-${slug}`}
-                disabled={current === 0}
-                onClick={() => select(current - 1)}
-              >
-                <ArrowLeft />
-              </Button>
-              <div className="flex min-w-0 flex-1 justify-center gap-1.5">
+            {scrollMode ? (
+              <div className="mt-4 flex gap-1.5" aria-hidden="true">
                 {stages.map((s, i) => (
-                  <Button
+                  <span
                     key={s.title}
-                    variant="ghost"
-                    size="icon"
-                    className="h-11 min-w-0 flex-1 rounded-sm px-0 hover:bg-muted"
-                    aria-label={`${ml ? "ഘട്ടം" : "Step"} ${i + 1}: ${ml ? s.titleMl : s.title}`}
-                    title={ml ? s.titleMl : s.title}
-                    aria-current={i === current ? "step" : undefined}
-                    aria-controls={`procedure-stage-${slug}`}
-                    onClick={() => select(i)}
-                  >
-                    <span
-                      className={`block h-1.5 w-full rounded-full ${i <= current ? "bg-primary" : "bg-border"}`}
-                    />
-                  </Button>
+                    className={`h-1 flex-1 rounded-full ${i <= current ? "bg-primary" : "bg-border"}`}
+                  />
                 ))}
               </div>
-              <Button
-                variant="outline"
-                size="icon"
-                className="size-11 shrink-0"
-                aria-label={nextLabel}
-                title={nextLabel}
-                aria-controls={`procedure-stage-${slug}`}
-                disabled={current === stages.length - 1}
-                onClick={() => select(current + 1)}
-              >
-                <ArrowRight />
-              </Button>
-              {scrollMode && manual !== null && (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="size-11 shrink-0"
-                  aria-label={ml ? "സ്ക്രോളിനൊപ്പം തുടരുക" : "Resume scroll animation"}
-                  title={ml ? "സ്ക്രോളിനൊപ്പം തുടരുക" : "Resume scroll animation"}
-                  onClick={resume}
-                >
-                  <RotateCcw />
-                </Button>
-              )}
-            </div>
+            ) : (
+              <ol className="mt-6 space-y-5">
+                {stages.map((s, i) => (
+                  <li key={s.title}>
+                    <h4 className="text-sm font-semibold">
+                      {i + 1}. {ml ? s.titleMl : s.title}
+                    </h4>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {ml ? s.textMl : s.text}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            )}
             {source && (
               <a
                 href={source.url}

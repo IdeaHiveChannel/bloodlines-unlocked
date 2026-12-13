@@ -398,29 +398,32 @@
 }
 
 .procedure-explanation { min-height: 10.5rem; }
-.procedure-stage-controls { scroll-margin-block: calc(var(--ticker-h) + 7rem) 8rem; }
+.procedure-scroll-mode { height: 250svh; }
+.procedure-scroll-mode .procedure-sticky {
+  position: sticky;
+  top: var(--ticker-h);
+  height: calc(100svh - var(--ticker-h));
+  display: grid;
+  align-items: center;
+}
+.procedure-scroll-mode .procedure-layout { padding-top: 6rem; padding-bottom: 2rem; row-gap: 1rem; }
+.procedure-scroll-mode .procedure-scene { max-width: min(480px, 50svh); }
 @media (width < 40rem) {
-  .procedure-stage-controls { margin-right: 3.5rem; }
+  .procedure-scroll-mode .procedure-layout { padding-top: 5rem; padding-bottom: 1.25rem; row-gap: 0.75rem; }
+  .procedure-scroll-mode .procedure-scene { max-width: min(230px, 28svh); }
+  .procedure-scroll-mode h3 { font-size: 1.25rem; margin-top: 0.5rem; }
+  .procedure-scroll-mode .procedure-layout p { font-size: 0.8125rem; line-height: 1.45; margin-top: 0.5rem; }
+  .procedure-scroll-mode .procedure-explanation { min-height: 8.5rem; }
+  .procedure-scroll-mode .procedure-explanation h4 { font-size: 1rem; margin-top: 0.5rem; }
 }
-.procedure-step-mode .procedure-layout { row-gap: 1.25rem; }
 @media (width >= 40rem) and (width < 64rem) {
-  .procedure-step-mode .procedure-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 2rem;
-  }
-  .procedure-step-mode .procedure-scene { grid-column: 2; grid-row: 1 / span 2; }
+  .procedure-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2rem; }
+  .procedure-scene { grid-column: 2; grid-row: 1 / span 2; }
 }
-@media (width >= 64rem) {
-  .procedure-scroll-mode { height: 250svh; }
-  .procedure-scroll-mode .procedure-sticky {
-    position: sticky;
-    top: var(--ticker-h);
-    height: calc(100svh - var(--ticker-h));
-    display: grid;
-    align-items: center;
-  }
-  .procedure-scroll-mode .procedure-layout { padding-top: 7rem; padding-bottom: 3rem; row-gap: 1.5rem; }
-  .procedure-scroll-mode .procedure-scene { max-width: min(480px, 60svh); }
+@media (height < 43rem) and (width >= 40rem) {
+  .procedure-scroll-mode .procedure-layout { padding-top: 5rem; padding-bottom: 1rem; row-gap: 0.75rem; }
+  .procedure-scroll-mode h3 { font-size: 1.5rem; }
+  .procedure-scroll-mode .procedure-explanation { min-height: 9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .procedure-chapter { height: auto !important; }

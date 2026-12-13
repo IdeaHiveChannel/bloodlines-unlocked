@@ -5,7 +5,7 @@ Status: Educational diagrams implemented; Dr. Sagar's clinical sign-off has not 
 ## Common corrections
 - One explicit stage controller drives each scene and its English/Malayalam explanation.
 - Device tips and shafts use the same measured vessel route. Embolic particles stay within selected distal branches.
-- Mobile and reduced-motion visitors use static/selectable chapters; desktop visitors can use scroll or stage controls.
+- Phone, tablet and desktop chapters advance and reverse with page scrolling only; no manual stage controls are present. Reduced-motion visitors receive a complete unpinned stage list and a completed illustration.
 - Illustrations are labelled as simplified, not patient imaging or evidence of a clinical outcome.
 
 ## Procedure-specific review required
@@ -32,9 +32,9 @@ References for all 13 illustrations are maintained in the shared clinical-source
 For each procedure record clinical reviewer, date, approved/corrected anatomy and steps, approved English wording and independently checked Malayalam meaning. Do not mark reviewed until this information is supplied.
 
 ## Implementation verification
-- All 13 scenes and every selectable stage exercised in English and Malayalam at phone (390 × 844), tablet (971 × 720) and desktop (1280 × 1800) sizes.
-- Reduced-motion English and Malayalam stage selection checked for all 13 scenes.
-- Forward/backward desktop scrolling checked for all 13 scenes in both languages; keyboard controls and procedure-page links exercised.
+- Earlier scene verification exercised all 13 illustrations in English and Malayalam at phone (390 × 844), tablet (971 × 720) and desktop (1280 × 1800) sizes.
+- Manual stage controls from the initial verification have been removed.
+- Scroll-only cross-device verification is in progress.
 - Initial, intermediate and completed frames captured; corrected a balloon transform defect found during visual inspection.
 - Focused stage/path tests and existing review tests: 13 passing tests; preview build OK.
 - Clinical sign-off remains outstanding; these checks establish rendering and control behavior, not medical certification.

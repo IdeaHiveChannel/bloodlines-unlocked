@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Restore scroll-driven homepage procedure scenes on every screen size without manual controls
+- [ ] Verify forward/reverse scrolling, bilingual layouts and no-control reduced-motion reading
 - [x] Correct the shared homepage procedure stage controller and accessible controls
 - [x] Correct device paths, anatomy and treatment sequences in all 13 procedure scenes
 - [x] Add bilingual responsible animation captions, source references and clinical review notes
