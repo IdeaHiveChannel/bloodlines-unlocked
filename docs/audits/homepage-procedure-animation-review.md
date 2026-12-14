@@ -34,7 +34,8 @@ For each procedure record clinical reviewer, date, approved/corrected anatomy an
 ## Implementation verification
 - Earlier scene verification exercised all 13 illustrations in English and Malayalam at phone (390 × 844), tablet (971 × 720) and desktop (1280 × 1800) sizes.
 - Manual stage controls from the initial verification have been removed.
-- Scroll-only cross-device verification is in progress.
+- Actual wheel scrolling forward and backward at 971 × 720 verified that the scene and caption advance together without manual controls.
+- Every-stage scroll-only cross-device verification is in progress.
 - Initial, intermediate and completed frames captured; corrected a balloon transform defect found during visual inspection.
 - Focused stage/path tests and existing review tests: 13 passing tests; preview build OK.
 - Clinical sign-off remains outstanding; these checks establish rendering and control behavior, not medical certification.

@@ -417,9 +417,10 @@
   .procedure-scroll-mode .procedure-explanation h4 { font-size: 1rem; margin-top: 0.5rem; }
 }
 @media (width < 40rem) and (height < 43rem) {
-  .procedure-scroll-mode .procedure-scene { max-width: 24svh; }
+  .procedure-scroll-mode .procedure-scene { max-width: 22svh; }
   .procedure-scroll-mode .procedure-layout { padding-bottom: 0.75rem; row-gap: 0.5rem; }
   .procedure-scroll-mode .procedure-explanation { min-height: 7.5rem; }
+  .procedure-scroll-mode .procedure-explanation ~ .mt-4 { margin-top: 0.5rem; }
 }
 @media (width >= 40rem) and (width < 64rem) {
   .procedure-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2rem; }
