@@ -9,6 +9,7 @@ import { aliasFor } from "../../lib/seo/aliases";
 import { pillarSeoFor } from "../../lib/seo/pillar-seo";
 import { conditionImages } from "../../lib/condition-images";
 import { evidenceFor, IMAGING_DISCLAIMER } from "../../lib/condition-evidence";
+import { VeinSearchAnswers } from "./VeinSearchAnswers";
 import { clinicalSources } from "../../lib/seo/clinical-sources";
 import { EmergencyNotice, emergencyConditionSlugs } from "../emergency-notice";
 import diagnosisImg from "../../assets/section-diagnosis.jpg";
@@ -173,7 +174,7 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
               {tx(pillar.patientTerm ? "Patient guide" : "Condition")}
             </p>
             <h1 className="text-display-xl mt-5 max-w-4xl">
-              {pillar.heroQuote}
+              {pillar.slug === "varicose-veins" ? pillar.title : pillar.heroQuote}
             </h1>
             <p className="mt-4 text-small uppercase tracking-[0.22em] text-[var(--ink-dim)]">
               {pillar.title}
@@ -278,6 +279,8 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
                 ))}
             </dl>
           </section>
+
+          {pillar.slug === "varicose-veins" && <VeinSearchAnswers guide="condition" />}
 
           <SubNav />
 

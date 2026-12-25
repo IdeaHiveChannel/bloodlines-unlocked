@@ -513,7 +513,7 @@ export const procedures: Procedure[] = [
       "A laser fiber is guided into the vein under ultrasound.",
       "Laser energy closes the diseased vein from within.",
       "Blood is rerouted to healthy deep veins.",
-      "The venous ulcer begins to heal immediately.",
+      "Venous reflux treatment may support ulcer healing alongside wound care; outcomes vary.",
 
 
     ],
@@ -542,10 +542,10 @@ export const procedures: Procedure[] = [
         "Rerouting blood to healthy deep veins.",
       ],
       recovery: [
-        "Procedure: Day 0 - Discharged and walking within an hour.",
-        "Day 1: Back to work / routine activity.",
-        "1 Week: Normal lifestyle resume / walking distance improves.",
-        "1 Month: Follow-up imaging and normal life / ulcers usually close.",
+        "Treatment day: day-care discharge is common but not guaranteed; follow individual walking and wound-care advice.",
+        "Early recovery: ask when to resume work and activity based on your treatment and health.",
+        "Follow-up: scans and appointments are arranged to assess symptoms and treated veins.",
+        "Ongoing care: ulcer healing varies and additional treatment or wound care may be needed.",
       ],
 
     },

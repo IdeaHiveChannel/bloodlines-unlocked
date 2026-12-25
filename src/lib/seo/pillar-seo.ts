@@ -189,30 +189,12 @@ export const pillarSeo: Record<string, PillarSeo> = {
     ],
   },
   "varicose-veins": {
-    answer:
-      "Varicose veins are treated by endovenous laser or radiofrequency ablation — the faulty vein is sealed from inside through a needle puncture, with walking the same day and no vein stripping.",
-    answerMl:
-      "വരിക്കോസ് വെയിൻ ലേസർ അല്ലെങ്കിൽ റേഡിയോഫ്രീക്വൻസി അബ്ലേഷൻ വഴി ചികിത്സിക്കാം — തകരാറുള്ള ഞരമ്പ് സൂചി ദ്വാരത്തിലൂടെ ഉള്ളിൽ നിന്ന് അടയ്ക്കുന്നു; അന്നുതന്നെ നടക്കാം.",
-    imageGuided:
-      "Ultrasound locates the refluxing vein. A thin fibre is placed inside it and the vein is closed with heat, so blood reroutes through healthy deep veins.",
-    imageGuidedMl:
-      "അൾട്രാസൗണ്ട് ഉപയോഗിച്ച് തകരാറുള്ള ഞരമ്പ് കണ്ടെത്തി, നേർത്ത ഫൈബർ ഉള്ളിൽ കടത്തി ചൂട് ഉപയോഗിച്ച് അടയ്ക്കുന്നു.",
+    answer: "Varicose vein treatment is planned after clinical assessment and duplex ultrasound. Laser or radiofrequency ablation may suit confirmed truncal reflux; foam treatment or surgery may be considered when appropriate. Recovery and results vary.",
+    answerMl: "ഡോക്ടറുടെ പരിശോധനയും ഡൂപ്ലക്സ് അൾട്രാസൗണ്ടും അടിസ്ഥാനമാക്കിയാണ് വെരിക്കോസ് വെയിൻ ചികിത്സ ആസൂത്രണം ചെയ്യുന്നത്. പ്രധാന സിരകളിലെ തിരിച്ചൊഴുക്കിന് ലേസറോ റേഡിയോഫ്രീക്വൻസിയോ അനുയോജ്യമായേക്കാം; ആവശ്യാനുസരണം ഫോമോ ശസ്ത്രക്രിയയോ പരിഗണിക്കാം. സുഖപ്രാപ്തിയും ഫലവും വ്യത്യാസപ്പെടും.",
+    imageGuided: "Ultrasound maps the refluxing vein and guides placement of a fibre or catheter. Heat is used to close the selected vein; deep-vein drainage and treatment suitability are assessed first.",
+    imageGuidedMl: "അൾട്രാസൗണ്ടിലൂടെ തിരിച്ചൊഴുക്കുള്ള സിര കണ്ടെത്തി ഫൈബറോ കത്തീറ്ററോ സ്ഥാപിക്കുന്നു. തിരഞ്ഞെടുത്ത സിര അടയ്ക്കാൻ ചൂട് ഉപയോഗിക്കുന്നു; അതിന് മുമ്പ് ആഴത്തിലുള്ള സിരകളിലെ രക്തയോട്ടവും ചികിത്സയുടെ അനുയോജ്യതയും പരിശോധിക്കുന്നു.",
     procedures: treatedBy(["varicose-vein-ablation"]),
-    searchFaqs: [
-      { q: 'Where can I get varicose vein treatment in Mangalore?', a: 'For varicose veins, an ultrasound (venous Doppler) scan is usually done at the first visit to decide whether laser or other vein treatment suits you. Dr. Mandeep Sagar consults at Tara Hospital, Mangalore (Monday to Saturday, 12:00 to 7:30 pm), and also sees patients travelling from Kasaragod and nearby areas. Please call or message before visiting to confirm availability.', qMl: 'മംഗലാപുരത്ത് വെരിക്കോസ് വെയിൻ ചികിത്സ എവിടെ ലഭിക്കും?', aMl: 'ആദ്യ സന്ദർശനത്തിൽ സാധാരണയായി ഡോപ്ലർ സ്കാൻ ചെയ്ത് ഏത് ചികിത്സയാണ് അനുയോജ്യം എന്ന് തീരുമാനിക്കുന്നു. ഡോ. മൻദീപ് സാഗർ മംഗലാപുരത്തെ താര ഹോസ്പിറ്റലിൽ (തിങ്കൾ മുതൽ ശനി വരെ, ഉച്ചയ്ക്ക് 12 മുതൽ വൈകിട്ട് 7:30 വരെ) കൺസൾട്ടേഷൻ നടത്തുന്നു. കാസർകോട്ടുനിന്നും സമീപ പ്രദേശങ്ങളിൽ നിന്നും വരുന്നവരെയും കാണുന്നു. വരുന്നതിന് മുമ്പ് വിളിച്ചോ മെസേജ് ചെയ്തോ സമയം ഉറപ്പാക്കുക.' },
-      {
-        q: "What is the best treatment for varicose veins?",
-        a: "For most people with truncal reflux, endovenous laser ablation is the current standard — a day-care treatment through a needle puncture, without the cuts of traditional stripping surgery.",
-        qMl: "വരിക്കോസ് വെയിനിന് ഏറ്റവും നല്ല ചികിത്സ ഏതാണ്?",
-        aMl: "മിക്ക രോഗികളിലും എൻഡോവീനസ് ലേസർ അബ്ലേഷനാണ് ഇന്നത്തെ നിലവാരം — സൂചി ദ്വാരത്തിലൂടെ, ഡേ-കെയർ ചികിത്സയായി ചെയ്യാം.",
-      },
-      {
-        q: "Is varicose vein laser treatment painful?",
-        a: "It is done under local anaesthesia with sedation if needed. Most patients describe pressure rather than pain, and walk out the same day.",
-        qMl: "വരിക്കോസ് വെയിൻ ലേസർ ചികിത്സ വേദനാജനകമാണോ?",
-        aMl: "ലോക്കൽ അനസ്തേഷ്യയിലാണ് ചെയ്യുന്നത്. മിക്കവരും വേദനയെക്കാൾ ഒരു അമർച്ചയാണ് അനുഭവിക്കുന്നത്; അന്നുതന്നെ നടന്നു പോകാം.",
-      },
-    ],
+    searchFaqs: [],
   },
   "deep-vein-thrombosis": {
     answer:

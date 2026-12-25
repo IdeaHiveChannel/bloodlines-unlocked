@@ -1,3 +1,5 @@
+import { clinicalSources } from "./clinical-sources";
+import { veinAnswerFaqs } from "./vein-answers";
 import { procedures } from "../content";
 import { pillars } from "../pillars";
 import { contact, socialUrls } from "../contact";
@@ -106,6 +108,14 @@ Recovery varies; follow the treating team's instructions.`;
   }).join("\n\n");
 
   return `${base}
+
+## Varicose vein treatment and cost questions
+
+${[...veinAnswerFaqs("condition", "en"), ...veinAnswerFaqs("procedure", "en")].map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
+
+General clinical reading:
+${(clinicalSources["varicose-veins"] ?? []).map((source) => `- ${source.name}: ${source.url}`).join("\n")}
+No provider ranking, clinic location, clinical sign-off or public treatment price is implied.
 
 ## Detailed Procedure Guides
 

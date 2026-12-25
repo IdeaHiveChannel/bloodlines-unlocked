@@ -1,3 +1,6 @@
+import { VeinSearchAnswers } from "../components/pillar/VeinSearchAnswers";
+import { veinMetadata, veinAnswerFaqs } from "../lib/seo/vein-answers";
+import { clinicalSources } from "../lib/seo/clinical-sources";
 import { useTx } from "@/lib/i18n/tx";
 import { LocaleLink } from "../components/locale-link";
 import { createFileRoute, notFound } from "@tanstack/react-router";
@@ -21,17 +24,18 @@ export const Route = createFileRoute("/{-$locale}/procedures/$slug")({
     const locale = params.locale === "ml" ? ("ml" as const) : ("en" as const);
     const p = getProcedure(params.slug, locale);
     const url = `${SITE}${locale === "ml" ? "/ml" : ""}/procedures/${params.slug}`;
+    const veinMeta = p?.slug === "varicose-vein-ablation" ? veinMetadata("procedure", locale) : undefined;
     const name = p?.name ?? "Procedure not catalogued";
     const seo = procedureSeoFor(params.slug);
     const intro = seo ? (locale === "ml" ? seo.searchIntroMl : seo.searchIntro) : undefined;
     const line = (intro ?? p?.oneLiner ?? "This procedure is not in the catalogue.").slice(0, 158);
-    const faqs = (seo?.faqs ?? []).map((f) => (locale === "ml" ? { q: f.qMl, a: f.aMl } : { q: f.q, a: f.a }));
+    const faqs = [...(seo?.faqs ?? []).map((f) => (locale === "ml" ? { q: f.qMl, a: f.aMl } : { q: f.q, a: f.a })), ...(veinMeta ? veinAnswerFaqs("procedure", locale) : [])];
     return {
       meta: [
-        { title: `${name} — Dr. Mandeep Sagar`.slice(0, 60) },
-        { name: "description", content: line },
-        { property: "og:title", content: `${name} — image-guided procedure` },
-        { property: "og:description", content: line },
+        { title: veinMeta?.title ?? `${name} — Dr. Mandeep Sagar`.slice(0, 60) },
+        { name: "description", content: veinMeta?.description ?? line },
+        { property: "og:title", content: veinMeta?.title ?? `${name} — image-guided procedure` },
+        { property: "og:description", content: veinMeta?.description ?? line },
         { property: "og:type", content: "article" },
         { property: "og:locale", content: locale === "ml" ? "ml_IN" : "en_IN" },
         { property: "og:url", content: url },
@@ -51,6 +55,7 @@ export const Route = createFileRoute("/{-$locale}/procedures/$slug")({
                 url,
                 procedureType: "https://schema.org/PercutaneousProcedure",
                 howPerformed: p.beats.join(" "),
+                ...(veinMeta ? { citation: (clinicalSources["varicose-veins"] ?? []).map((source) => source.url) } : {}),
               }),
             },
             {
@@ -137,6 +142,7 @@ function ProcedurePage() {
               </p>
             </div>
           )}
+          {p.slug === "varicose-vein-ablation" && <VeinSearchAnswers guide="procedure" />}
           {/* At a glance — compact, quotable summary for search and AI assistants */}
           <section
             aria-label={tx("At a glance")}

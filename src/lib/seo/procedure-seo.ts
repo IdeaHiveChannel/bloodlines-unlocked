@@ -105,22 +105,13 @@ export const procedureSeo: Record<string, ProcedureSeo> = {
   },
   "varicose-vein-ablation": {
     patientTerm: "Laser treatment for varicose veins",
-    patientTermMl: "വരിക്കോസ് വെയിൻ ലേസർ ചികിത്സ",
-    searchIntro:
-      "Endovenous laser ablation is the day-care treatment for varicose veins. The faulty vein is closed from inside with heat through a needle puncture, so there is no stripping surgery and most patients walk out the same day.",
-    searchIntroMl:
-      "വരിക്കോസ് വെയിനിനുള്ള ഡേ-കെയർ ചികിത്സയാണ് എൻഡോവീനസ് ലേസർ അബ്ലേഷൻ. സൂചി ദ്വാരത്തിലൂടെ ചൂട് ഉപയോഗിച്ച് തകരാറുള്ള ഞരമ്പ് ഉള്ളിൽ നിന്ന് അടയ്ക്കുന്നു; അന്നുതന്നെ നടന്നു പോകാം.",
-    usedFor: ["Varicose veins", "Venous leg ulcer", "Aching, heavy legs from vein reflux"],
-    usedForMl: ["വരിക്കോസ് വെയിൻ", "ഉണങ്ങാത്ത കാൽ വ്രണം", "ഞരമ്പ് തകരാർ മൂലമുള്ള കാൽ ഭാരവും വേദനയും"],
+    patientTermMl: "വെരിക്കോസ് വെയിൻ ലേസർ ചികിത്സ",
+    searchIntro: "Endovenous laser ablation uses ultrasound-guided laser energy to close a selected refluxing vein. It is often a day-care treatment, but suitability, discharge, recovery and the need for further treatment depend on individual assessment.",
+    searchIntroMl: "അൾട്രാസൗണ്ട് സഹായത്തോടെ തിരഞ്ഞെടുത്ത തിരിച്ചൊഴുക്കുള്ള സിര ലേസർ ഊർജ്ജം ഉപയോഗിച്ച് അടയ്ക്കുന്ന ചികിത്സയാണ് എൻഡോവെനസ് ലേസർ അബ്ലേഷൻ. പലപ്പോഴും ഡേ-കെയർ രീതിയിലാണ് ചെയ്യുന്നത്; എന്നാൽ അനുയോജ്യത, ഡിസ്ചാർജ്, സുഖപ്രാപ്തി, തുടർചികിത്സയുടെ ആവശ്യം എന്നിവ വ്യക്തിഗത പരിശോധനയെ ആശ്രയിച്ചിരിക്കും.",
+    usedFor: ["Varicose veins with confirmed reflux", "Selected patients with venous leg ulcers", "Aching, heavy legs from vein reflux"],
+    usedForMl: ["തിരിച്ചൊഴുക്ക് സ്ഥിരീകരിച്ച വെരിക്കോസ് വെയിനുകൾ", "സിരാസംബന്ധമായ കാൽവ്രണങ്ങളുള്ള തിരഞ്ഞെടുത്ത രോഗികൾ", "സിരയിലെ തിരിച്ചൊഴുക്ക് മൂലമുള്ള കാലിലെ വേദനയും ഭാരവും"],
     conditions: ["varicose-veins", "venous-ulcer"],
-    faqs: [
-      {
-        q: "Do varicose veins come back after laser treatment?",
-        a: "The treated vein stays closed. New veins can develop over years, which is why compression, weight and standing habits still matter after treatment.",
-        qMl: "ലേസർ ചികിത്സയ്ക്ക് ശേഷം വരിക്കോസ് വെയിൻ തിരികെ വരുമോ?",
-        aMl: "ചികിത്സിച്ച ഞരമ്പ് അടഞ്ഞു തന്നെ നിൽക്കും. വർഷങ്ങൾക്കുള്ളിൽ പുതിയ ഞരമ്പുകൾ ഉണ്ടാകാം; അതിനാൽ കമ്പ്രഷൻ സ്റ്റോക്കിംഗ്സും ശീലങ്ങളും പ്രധാനമാണ്.",
-      },
-    ],
+    faqs: [],
   },
   tace: {
     patientTerm: "Chemotherapy delivered into a liver tumour",

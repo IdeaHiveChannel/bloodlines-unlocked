@@ -1,4 +1,8 @@
 # Roadmap
+- [x] Add bilingual local vein-treatment answers and no-public-price estimate guidance
+- [x] Qualify vein treatment/recovery claims and align metadata, sources and AI-readable content
+- [x] Save Search Console baseline and verify both guides, language parity, links and 404s
+- [ ] Clinical sign-off for the new vein guidance — requires Dr. Sagar’s approval
 - [x] Restore scroll-driven homepage procedure scenes on every screen size without manual controls
 - [x] Verify forward/reverse scrolling, bilingual layouts and no-control reduced-motion reading
 - [x] Correct the shared homepage procedure stage controller and accessible controls

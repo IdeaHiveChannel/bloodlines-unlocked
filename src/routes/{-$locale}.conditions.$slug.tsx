@@ -5,6 +5,7 @@ import { getPillar } from "../lib/i18n/data";
 import { localePath } from "../lib/i18n";
 import { PillarPage } from "../components/pillar/PillarPage";
 import { pillarSeoFor } from "../lib/seo/pillar-seo";
+import { veinMetadata, veinAnswerFaqs } from "../lib/seo/vein-answers";
 import { clinicalSources } from "../lib/seo/clinical-sources";
 
 const SITE = "https://vascularcaredr.com";
@@ -16,14 +17,15 @@ export const Route = createFileRoute("/{-$locale}/conditions/$slug")({
     if (!p) {
       return { meta: [{ title: locale === "ml" ? "രോഗാവസ്ഥ കണ്ടെത്താനായില്ല" : "Condition not found" }, { name: "robots", content: "noindex" }] };
     }
+    const veinMeta = p.slug === "varicose-veins" ? veinMetadata("condition", locale) : undefined;
     const title = `${p.title} — treatment | Dr. Mandeep Sagar`;
     const url = `${SITE}${localePath(`/conditions/${p.slug}`, locale)}`;
     return {
       meta: [
-        { title: title.length > 60 ? `${p.title} — Dr. Mandeep Sagar`.slice(0, 60) : title },
-        { name: "description", content: p.summary.slice(0, 158) },
-        { property: "og:title", content: `${p.title} — Dr. Mandeep Sagar` },
-        { property: "og:description", content: p.summary.slice(0, 158) },
+        { title: veinMeta?.title ?? (title.length > 60 ? `${p.title} — Dr. Mandeep Sagar`.slice(0, 60) : title) },
+        { name: "description", content: veinMeta?.description ?? p.summary.slice(0, 158) },
+        { property: "og:title", content: veinMeta?.title ?? `${p.title} — Dr. Mandeep Sagar` },
+        { property: "og:description", content: veinMeta?.description ?? p.summary.slice(0, 158) },
         { property: "og:type", content: "article" },
         { property: "og:locale", content: locale === "ml" ? "ml_IN" : "en_IN" },
         { property: "og:url", content: url },
@@ -60,6 +62,7 @@ export const Route = createFileRoute("/{-$locale}/conditions/$slug")({
             "@type": "FAQPage",
             mainEntity: [
               ...p.faqs,
+              ...(p.slug === "varicose-veins" ? veinAnswerFaqs("condition", locale) : []),
               ...(pillarSeoFor(params.slug)?.searchFaqs ?? []).map((f) =>
                 locale === "ml" ? { q: f.qMl, a: f.aMl } : { q: f.q, a: f.a },
               ),

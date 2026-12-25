@@ -17,6 +17,10 @@ export const clinicalSources: Record<string, { name: string; url: string }[]> = 
       name: "NICE — Varicose veins: diagnosis and management (CG168)",
       url: "https://www.nice.org.uk/guidance/cg168",
     },
+    {
+      name: "ACR/RSNA — Varicose vein treatment (endovenous ablation)",
+      url: "https://www.radiologyinfo.org/en/info/varicoseabl",
+    },
   ],
   "peripheral-arterial-disease": [
     {
