@@ -44,14 +44,10 @@ Ask for a written, itemised estimate before deciding. It should state whether th
 
 Ask which items could cost extra and whether a second session may be needed. Insurance coverage and cashless approval depend on the policy, insurer and hospital; obtain confirmation rather than assuming coverage. Do not compare quotes solely by the headline amount when their inclusions differ.
 
-### Is laser better than radiofrequency or foam treatment?
-Laser and radiofrequency are both endothermal treatments. NICE recommends endothermal ablation for suitable patients with confirmed truncal reflux; it does not name laser as universally better. If endothermal treatment is unsuitable, ultrasound-guided foam sclerotherapy may be offered. Your clinician should explain how your vein anatomy, scan findings and health affect the choice, and whether visible tributaries need a separate or combined treatment.
-
-### What should I know about recovery and recurrence?
-Endovenous treatment is often performed as a day-care procedure, but discharge, walking advice and return to work depend on the treatment and individual health. Ask for instructions suited to your work, activity level and travel plans. Do not promise next-day recovery or a fixed ulcer-healing date. Varicose veins can recur and more than one treatment session may be required. Follow-up should assess symptoms and, when indicated, the treated veins.
-
-### When should I seek urgent help?
-Bleeding varicose veins require immediate medical assessment. Sudden painful swelling of one leg needs urgent assessment for a possible clot. Chest pain or breathlessness with leg symptoms should be treated as an emergency: call 112 or seek emergency care immediately, not routine booking.
+### Supporting answers
+- Laser versus radiofrequency versus foam: explain clinical suitability using NICE, not universal laser superiority.
+- Recovery and recurrence: day-care treatment is common, but discharge, activity and follow-up are individual. No guaranteed next-day work, permanent closure or fixed ulcer-healing date; repeat treatment may be needed.
+- Urgent help: bleeding veins require immediate assessment; sudden painful one-leg swelling needs urgent clot assessment. Chest pain or breathlessness with leg symptoms requires emergency care, not routine booking; call 112.
 
 ## Implementation order
 1. Review NICE CG168 and vein content together; qualify claims about universal laser preference, permanent closure, painless treatment, discharge, ulcer healing and return to work. Limit changes to vein content and its reused representations.
@@ -74,13 +70,11 @@ Wait at least a full week after completion; compare a full post-completion week 
 Use the uploaded Google documents as reference guidance, not patient-page copy. Do not add an unverified Search profile badge or fabricate an independent “top places” list. Keep training preferences separate from search eligibility and leave crawler access rules unchanged.
 
 ## Acceptance criteria
-- Both local questions receive useful direct answers focused on Dr. Sagar, without hospital names, clinic addresses, invented Kasaragod facilities or unsupported provider rankings.
-- Cost answers explicitly contain no public price and give an actionable itemisation checklist.
-- Laser, radiofrequency, foam and surgical alternatives are described with clinical suitability, not marketing absolutes.
-- English and Malayalam content agree; source-backed text, existing structured data and AI-readable summaries do not contradict each other.
-- No changes to homepage scroll animations, design identity, unrelated procedures, domains or routes.
-- Clinical review status remains honest; no fabricated freshness or authorship.
-- Preview checks pass before reporting implementation complete. Publishing requires a separate user request.
+- Useful local answers, focused on Dr. Sagar, without hospital names, addresses, invented facilities or provider rankings.
+- No public price; actionable itemised-estimate checklist.
+- Treatment alternatives and uncertainty preserved in English and Malayalam, with consistent sources and structured data.
+- No homepage animation, unrelated design, procedure, domain or route changes.
+- Honest clinical-review status; preview checks pass before reporting implementation complete. Publishing needs a separate request.
 
 ## Sources
 - https://www.nice.org.uk/guidance/cg168/chapter/recommendations
