@@ -21,7 +21,7 @@ Focus these answers on Dr. Mandeep Sagar personally, without naming hospitals or
 4. Place short direct answers near the beginning and detailed explanations below. Key answers remain readable without clicking an accordion; secondary FAQs may use the existing pattern.
 
 ## Proposed detailed answers
-These are educational drafts for Dr. Sagar's personal profile, without hospital names. Dr. Sagar's clinical approval is required before calling them clinician-reviewed.
+Educational drafts for Dr. Sagar’s personal profile. Do not call them clinician-reviewed without his approval.
 
 ### What is the best varicose veins treatment in Mangalore?
 There is no single treatment that is best for every patient. The first step is clinical assessment and venous duplex ultrasound to confirm whether the leg veins have reflux and to map which veins need treatment. For confirmed varicose veins with truncal reflux, NICE recommends endothermal ablation, which includes laser and radiofrequency treatment, when suitable. If this is unsuitable, ultrasound-guided foam sclerotherapy is an alternative; surgery may be considered if foam treatment is unsuitable.
@@ -81,4 +81,4 @@ Use the uploaded Google documents as reference guidance, not patient-page copy. 
 - https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp
 - https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X
-- User-uploaded Search Central reference documents; existing public site content; Search Console and Semrush India results read on 25 December 2026.
+- Uploaded Google references, project content, Search Console and Semrush India; checked 25 December 2026.
