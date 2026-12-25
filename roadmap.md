@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Automatically notify +91 63663 30505 of every new consultation request — blocked: WhatsApp Business connection was skipped; approved notification template and delivery verification required
 - [x] Add bilingual local vein-treatment answers and no-public-price estimate guidance
 - [x] Qualify vein treatment/recovery claims and align metadata, sources and AI-readable content
 - [x] Save Search Console baseline and verify both guides, language parity, links and 404s
