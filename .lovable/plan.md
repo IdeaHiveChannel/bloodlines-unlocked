@@ -11,10 +11,10 @@ Improve the existing varicose vein guide and laser-ablation page with useful, so
 - “varicose veins treatment mangalore” has 12 impressions, one click and average position 4.83 in this snapshot. The condition guide has just one reported impression: too little data to infer a stable ranking or improvement.
 - Semrush India reports 1,600 monthly searches and difficulty 20/100 for “varicose veins laser treatment cost”; “laser varicose veins cost” has 20 monthly searches and difficulty 0/100. Missing metrics for the exact city-qualified queries mean unknown demand, not zero demand. National cost results include large hospital networks and specialist clinics.
 - The user confirmed no public treatment prices. Publish no invented price, range, insurance promise or package inclusion.
-- Current authorised consultation and procedure locations remain awaiting the user's answer. Existing Tara listing details and a public hnc listing do not resolve the authorisation constraint in the verified-credentials memory.
+- The user confirmed a personal specialist profile without hospital names. The new answers will not advertise specific clinic addresses or imply a Kasaragod treatment facility.
 
-## Pending decision
-Confirm authorised hospitals and distinguish consultation availability from procedure availability. Do not publish a Kasaragod clinic claim merely because patients travel from Kasaragod. Keep location-specific practical details on hold until this answer arrives.
+## Confirmed editorial direction
+Focus these answers on Dr. Mandeep Sagar personally, without naming hospitals or clinic addresses. Treat Mangalore and Kasaragod as patient-search contexts, not evidence of a particular treatment location. Use the existing contact page for appointment enquiries and confirmation of care arrangements. This does not remove hospital information from unrelated pages.
 
 ## Content and page ownership
 1. Keep `/conditions/varicose-veins` as the primary treatment-choice and local-intent guide, with Malayalam parity.
@@ -23,21 +23,21 @@ Confirm authorised hospitals and distinguish consultation availability from proc
 4. Place short direct answers near the beginning and detailed explanations below. Key answers remain readable without clicking an accordion; secondary FAQs may use the existing pattern.
 
 ## Proposed detailed answers
-These are educational drafts. Add specific practice-location sentences only after authorisation is confirmed. Dr. Sagar's clinical approval is required before calling them clinician-reviewed.
+These are educational drafts for Dr. Sagar's personal profile, without hospital names. Dr. Sagar's clinical approval is required before calling them clinician-reviewed.
 
 ### What is the best varicose veins treatment in Mangalore?
 There is no single treatment that is best for every patient. The first step is clinical assessment and venous duplex ultrasound to confirm whether the leg veins have reflux and to map which veins need treatment. For confirmed varicose veins with truncal reflux, NICE recommends endothermal ablation, which includes laser and radiofrequency treatment, when suitable. If this is unsuitable, ultrasound-guided foam sclerotherapy is an alternative; surgery may be considered if foam treatment is unsuitable.
 
 The choice should reflect your symptoms, ultrasound findings, vein anatomy, skin changes or ulcers, medical history and preferences. Ask the treating team why a particular option fits your scan, what alternatives are available, what risks apply, and what follow-up is needed. “Best” should mean an appropriate treatment plan for you, not an unsupported ranking of a doctor or hospital.
 
-Add the confirmed Mangalore consultation location and appointment-confirmation instructions here, without implying that the consultation venue necessarily performs the procedure.
+For questions about assessment with Dr. Mandeep Sagar, use the consultation enquiry option and confirm where your assessment and any proposed treatment would take place before visiting.
 
 ### What is the best varicose veins treatment for someone in Kasaragod?
 The best option depends on the same clinical and ultrasound assessment, not on the city name. Patients in Kasaragod should look for a service that can confirm venous reflux with duplex ultrasound, explain laser, radiofrequency, foam and surgical alternatives, and provide a clear follow-up plan.
 
 Before arranging travel or treatment, confirm where the consultation, scan and procedure take place; whether more than one visit is likely; and who to contact afterwards. Bring previous Doppler reports and a medication list to the appointment. Do not stop prescribed medicines unless the treating team instructs you to.
 
-If only a Mangalore service is authorised, describe this explicitly as information for patients travelling from Kasaragod. If an authorised Kasaragod service is confirmed, name its actual hospital and distinguish consultations from procedures. Do not invent travel times, session schedules or local facilities.
+Patients researching Dr. Mandeep Sagar from Kasaragod can use the consultation enquiry option to clarify assessment and follow-up arrangements. Do not claim a Kasaragod clinic, or invent travel times, session schedules or local facilities.
 
 ### How much does laser varicose veins treatment cost?
 There is no public price listed by this practice. A meaningful estimate depends on your assessment and duplex scan, whether one or both legs need treatment, the veins involved, the treatment method, and whether additional treatment of surface veins is needed.
@@ -60,7 +60,7 @@ Bleeding varicose veins require immediate medical assessment. Sudden painful swe
 2. Add the approved local treatment-choice answers to the condition guide and the cost checklist and deeper laser answers to the procedure page. Avoid duplicate FAQ questions and repetitive city keywords.
 3. Use confirmed practice facts only. Include verified qualifications through the existing shared credentials system where useful; add no unsupported “best doctor” claim, national ranking, treatment count or success rate.
 4. Translate changed content naturally into Malayalam, preserving the exact meaning and uncertainty. Keep the chat response in English.
-5. Update only the two guides' relevant titles and descriptions so they accurately reflect their visible content; keep titles concise rather than mechanically cutting words at 60 characters. Use local wording only once authorised and preserve canonical URLs and language alternates.
+5. Update only the two guides' relevant titles and descriptions so they accurately reflect their visible content; keep titles concise rather than mechanically cutting words at 60 characters. Use local wording as patient-search context without hospital or clinic-address claims; preserve canonical URLs and language alternates.
 6. Reuse updated public answers in existing structured data and AI-readable content where relevant. Keep valid existing FAQ schema aligned with visible answers; add no special AI schema, offer price, fabricated author/review date or artificial freshness timestamp.
 7. Preserve existing source provenance. Add public clinical references visibly to the laser page if needed, using the shared source registry rather than a separate citation list.
 8. Record the dated Search Console snapshot internally as the pre-January baseline. In Build mode, inspect existing connector capabilities before proposing additional comparisons. No site code for unverified reporting API claims.
@@ -74,7 +74,7 @@ Use Google's advice to wait at least a full week after rollout completion, then 
 The uploaded documents guide concise titles, honest business details, independent evidence, mobile usability and unobstructed content. They are references, not text to republish in patient guides. Do not add a Search profile badge without a verified claimed profile URL, or fabricate an independent “top places” list. Keep crawler training preferences separate from search eligibility and leave access rules unchanged for this content request.
 
 ## Acceptance criteria
-- Both local questions receive useful direct answers without inventing a Kasaragod clinic or claiming a provider is the best.
+- Both local questions receive useful direct answers focused on Dr. Sagar, without hospital names, clinic addresses, invented Kasaragod facilities or unsupported provider rankings.
 - Cost answers explicitly contain no public price and give an actionable itemisation checklist.
 - Laser, radiofrequency, foam and surgical alternatives are described with clinical suitability, not marketing absolutes.
 - English and Malayalam content agree; source-backed text, existing structured data and AI-readable summaries do not contradict each other.
